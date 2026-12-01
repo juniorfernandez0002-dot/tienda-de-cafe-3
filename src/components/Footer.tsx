@@ -1,0 +1,260 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  ArrowUp, Clock, Leaf, Mail, MapPin, Send, ShieldCheck, Star, Truck,
+} from 'lucide-react';
+import { BrandIcon, MastercardMark, PlinBadge, YapeBadge, brandHex } from './BrandIcons';
+import { KallpaLogo } from './KallpaLogo';
+
+const STATS = [
+  { v: '+12,400', l: 'clientes felices' },
+  { v: '4.9 / 5', l: 'en 1,850 reseñas' },
+  { v: '24 h', l: 'entrega en Lima' },
+  { v: '100%', l: 'café peruano' },
+];
+
+const TRUST = [
+  { i: Truck, t: 'Envío gratis desde S/ 99', d: 'Lima Metropolitana y Callao' },
+  { i: Leaf, t: 'Tostado cada semana', d: 'Lotes pequeños, siempre fresco' },
+  { i: ShieldCheck, t: 'Compra protegida', d: 'Cambio o devolución en 7 días' },
+  { i: Star, t: 'Productores aliados', d: 'Comercio justo en 3 regiones' },
+];
+
+const SOCIALS: { k: 'Instagram' | 'Facebook' | 'TikTok' | 'YouTube'; n: string; s: string }[] = [
+  { k: 'Instagram', n: 'Instagram', s: '@kallpa.cafe' },
+  { k: 'Facebook', n: 'Facebook', s: 'KallpaCafePE' },
+  { k: 'TikTok', n: 'TikTok', s: '@kallpacafe' },
+  { k: 'YouTube', n: 'YouTube', s: 'Kallpa Cafe' },
+];
+
+
+
+function FakeLink({ children }: { children: React.ReactNode }) {
+  return (
+    <a
+      href="#"
+      onClick={(e) => e.preventDefault()}
+      className="hover:text-[#F4A922] transition-colors w-fit"
+    >
+      {children}
+    </a>
+  );
+}
+
+function ColTitle({ children }: { children: React.ReactNode }) {
+  return (
+    <h4 className="font-display font-bold text-[#FAF6F0] text-base mb-3 flex items-center gap-2">
+      <span className="w-4 h-0.5 bg-[#E6482E]" />
+      {children}
+    </h4>
+  );
+}
+
+export function Footer() {
+  const [email, setEmail] = useState('');
+  const [sent, setSent] = useState(false);
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!/^\S+@\S+\.\S+$/.test(email)) return;
+    setSent(true);
+    setEmail('');
+  };
+
+  return (
+    <footer className="mt-24 bg-[#18110E] text-[#D7C8B8]">
+      {/* ===== franja de cifras ===== */}
+      <div className="bg-[#E6482E] text-[#FAF6F0]">
+        <div className="max-w-7xl mx-auto px-4 py-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+          {STATS.map((s) => (
+            <div key={s.l} className="text-center md:text-left">
+              <p className="font-display text-3xl sm:text-4xl font-black leading-none">{s.v}</p>
+              <p className="text-xs sm:text-sm font-bold opacity-90 mt-1">{s.l}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ===== boletín ===== */}
+      <div className="max-w-7xl mx-auto px-4 pt-14">
+        <div className="rounded-3xl bg-[#2A1B14] border border-white/10 p-6 sm:p-10 grid lg:grid-cols-2 gap-6 items-center">
+          <div>
+            <span className="text-[11px] font-extrabold tracking-widest text-[#F4A922]">CLUB KALLPA</span>
+            <h3 className="font-display text-3xl sm:text-4xl font-extrabold text-[#FAF6F0] leading-tight mt-1">
+              Recibe <span className="italic text-[#F4A922]">10% OFF</span> y ofertas antes que nadie
+            </h3>
+            <p className="text-sm mt-2">Lanzamientos de micro-lotes, packs flash y guías de preparación. Sin spam, lo prometemos.</p>
+          </div>
+          {sent ? (
+            <p className="rounded-2xl bg-[#1B4D3E] text-[#FAF6F0] font-bold text-sm px-5 py-4">
+              ¡Gracias! Revisa tu correo: tu cupón de bienvenida ya va en camino.
+            </p>
+          ) : (
+            <form onSubmit={submit} className="flex flex-col sm:flex-row gap-3">
+              <label className="sr-only" htmlFor="news-email">Correo electrónico</label>
+              <input
+                id="news-email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="tucorreo@ejemplo.com"
+                className="flex-1 px-5 py-3.5 rounded-xl bg-[#FAF6F0] text-[#18110E] text-sm outline-none focus:ring-2 focus:ring-[#F4A922]"
+              />
+              <button
+                type="submit"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#E6482E] hover:bg-[#F25A3F] text-white font-extrabold text-sm cursor-pointer transition-colors"
+              >
+                Suscribirme <Send size={15} />
+              </button>
+            </form>
+          )}
+        </div>
+      </div>
+
+      {/* ===== garantías (banda oscura) ===== */}
+      <div className="mt-14 bg-[#0B0807] border-y border-white/10">
+        <div className="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {TRUST.map((t) => (
+            <div key={t.t} className="flex items-center gap-3 rounded-2xl bg-[#1A1411] border border-white/10 px-4 py-4">
+              <span className="shrink-0 w-11 h-11 rounded-xl bg-[#E6482E] text-white flex items-center justify-center">
+                <t.i size={20} />
+              </span>
+              <div>
+                <p className="text-sm font-bold text-[#FAF6F0] leading-tight">{t.t}</p>
+                <p className="text-xs mt-0.5 text-[#B8A898]">{t.d}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ===== columnas ===== */}
+      <div className="max-w-7xl mx-auto px-4 py-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="lg:col-span-4 flex flex-col gap-5">
+          <KallpaLogo light />
+          <p className="text-sm max-w-sm">
+            Tostaduría urbana peruana. Compramos directo a familias cafetaleras de Junín, Pasco y
+            Cusco, tostamos cada semana en Lima y enviamos en 24 horas a todo el país.
+          </p>
+          <div className="flex flex-wrap gap-2.5">
+            {SOCIALS.map((s) => (
+              <a
+                key={s.k}
+                href="#"
+                onClick={(e) => e.preventDefault()}
+                aria-label={`${s.n} ${s.s}`}
+                title={`${s.n} · ${s.s}`}
+                className="group w-11 h-11 rounded-full bg-white/5 border border-white/10 text-[#FAF6F0] flex items-center justify-center transition-colors"
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = brandHex(s.k); e.currentTarget.style.borderColor = brandHex(s.k); }}
+                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = ''; e.currentTarget.style.borderColor = ''; }}
+              >
+                <BrandIcon name={s.k} size={19} />
+              </a>
+            ))}
+          </div>
+          <div className="flex flex-wrap gap-2 text-[11px] font-bold">
+            <span className="px-3 py-1.5 rounded-full border border-white/15">Tostado esta semana</span>
+            <span className="px-3 py-1.5 rounded-full border border-white/15">100% peruano</span>
+          </div>
+        </div>
+
+        <div className="lg:col-span-2 flex flex-col gap-2 text-sm">
+          <ColTitle>Comprar</ColTitle>
+          <Link to="/tienda" className="hover:text-[#F4A922] transition-colors w-fit">Todos los cafés</Link>
+          <Link to="/ofertas" className="hover:text-[#F4A922] transition-colors w-fit">Ofertas y Packs</Link>
+          <Link to="/producto/mega-pack-degustacion-3x" className="hover:text-[#F4A922] transition-colors w-fit">Mega Pack 3x</Link>
+          <Link to="/producto/kallpa-drip-box-10" className="hover:text-[#F4A922] transition-colors w-fit">Drip Box</Link>
+          <FakeLink>Tarjetas de regalo</FakeLink>
+          <FakeLink>Suscripción Club</FakeLink>
+        </div>
+
+        <div className="lg:col-span-2 flex flex-col gap-2 text-sm">
+          <ColTitle>Ayuda</ColTitle>
+          <FakeLink>Seguir mi pedido</FakeLink>
+          <FakeLink>Envíos y entregas</FakeLink>
+          <FakeLink>Cambios y devoluciones</FakeLink>
+          <FakeLink>Guía de molienda</FakeLink>
+          <FakeLink>Preguntas frecuentes</FakeLink>
+          <FakeLink>Libro de Reclamaciones</FakeLink>
+        </div>
+
+        <div className="lg:col-span-2 flex flex-col gap-2 text-sm">
+          <ColTitle>Kallpa</ColTitle>
+          <Link to="/nosotros" className="hover:text-[#F4A922] transition-colors w-fit">Nosotros · Misión y Visión</Link>
+          <Link to="/contacto" className="hover:text-[#F4A922] transition-colors w-fit">Contacto</Link>
+          <FakeLink>Productores aliados</FakeLink>
+          <FakeLink>Nuestra tostaduría</FakeLink>
+          <FakeLink>Ventas al por mayor</FakeLink>
+          <Link to="/login" className="text-[#F4A922] font-bold hover:underline w-fit">
+            Iniciar Sesión
+          </Link>
+        </div>
+
+        <div className="lg:col-span-2 flex flex-col gap-3 text-sm">
+          <ColTitle>Contacto</ColTitle>
+          <a
+            href="https://wa.me/51999888777"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-start gap-2 hover:text-[#25D366] transition-colors w-fit"
+          >
+            <span className="mt-0.5 shrink-0">
+              <BrandIcon name="WhatsApp" size={16} color="#25D366" />
+            </span>
+            +51 999 888 777
+          </a>
+          <span className="flex items-start gap-2"><Mail size={15} className="mt-0.5 shrink-0 text-[#F4A922]" /> hola@kallpacafe.pe</span>
+          <span className="flex items-start gap-2"><MapPin size={15} className="mt-0.5 shrink-0 text-[#F4A922]" /> Av. Larco 1150, Miraflores, Lima</span>
+          <span className="flex items-start gap-2"><Clock size={15} className="mt-0.5 shrink-0 text-[#F4A922]" /> Lun–Sáb 8:00 – 19:00<br />Dom 9:00 – 14:00</span>
+        </div>
+      </div>
+
+      {/* ===== pagos ===== */}
+      <div className="border-t border-white/10">
+        <div className="max-w-7xl mx-auto px-4 py-6 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="text-xs font-bold text-[#FAF6F0] mr-1">Medios de pago:</span>
+            <YapeBadge />
+            <PlinBadge />
+            <span className="inline-flex items-center justify-center h-9 w-[74px] rounded-md bg-white" role="img" aria-label="Visa">
+              <BrandIcon name="Visa" size={42} color="#1A1F71" />
+            </span>
+            <span className="inline-flex items-center justify-center h-9 w-[74px] rounded-md bg-white">
+              <MastercardMark height={24} />
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 hover:bg-[#E6482E] hover:border-[#E6482E] text-xs font-bold cursor-pointer transition-colors"
+          >
+            Volver arriba <ArrowUp size={14} />
+          </button>
+        </div>
+      </div>
+
+      {/* ===== legal + crédito ===== */}
+      <div className="border-t border-white/10 bg-black/20">
+        <div className="max-w-7xl mx-auto px-4 py-5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#8C7B6E]">
+          <p>© 2026 KALLPA CAFÉ S.A.C. · RUC 20601234567 · Todos los derechos reservados.</p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <FakeLink>Términos y condiciones</FakeLink>
+            <FakeLink>Política de privacidad</FakeLink>
+            <FakeLink>Política de cookies</FakeLink>
+          </div>
+        </div>
+        <div className="max-w-7xl mx-auto px-4 pb-5 text-center text-[11px] text-[#6B5B4F]">
+          Desarrollado por{' '}
+          <a
+            href="https://myfriendinc.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold text-[#8C7B6E] hover:text-[#F4A922] underline-offset-2 hover:underline transition-colors"
+          >
+            My Friend Inc.
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}
