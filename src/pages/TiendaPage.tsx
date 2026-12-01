@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
-import { KALLPA_PRODUCTS, formatPEN } from '../data/kallpaData';
+import { KALLPA_PRODUCTS } from '../data/kallpaData';
 import { ProductCard } from '../components/ProductCard';
 import { CertificationsMarquee } from '../components/CertificationsMarquee';
 import { useLang } from '../context/LangContext';
@@ -25,7 +25,7 @@ const PRICE_PRESETS = [
 const ORIGINS = ['Todos', 'Cusco', 'Piura', 'Junín', 'Pasco'];
 
 export default function TiendaPage() {
-  const { tr } = useLang();
+  const { tr, formatPrice } = useLang();
   const [q, setQ] = useState('');
   const [cat, setCat] = useState('all');
   const [maxPrice, setMaxPrice] = useState(140);
@@ -141,8 +141,8 @@ export default function TiendaPage() {
       {/* Filtro de Precio */}
       <div className="border-t border-[#E9E0D5] pt-5">
         <div className="flex items-center justify-between mb-2">
-          <p className="text-xs font-extrabold uppercase tracking-wider text-[#7A6A60]">Precio máximo</p>
-          <span className="font-mono-num text-sm font-bold text-[#E6482E]">{formatPEN(maxPrice)}</span>
+          <p className="text-xs font-extrabold uppercase tracking-wider text-[#7A6A60]">{tr('Precio máximo', 'Max price')}</p>
+          <span className="font-mono-num text-sm font-bold text-[#E6482E]">{formatPrice(maxPrice)}</span>
         </div>
         <input
           type="range"

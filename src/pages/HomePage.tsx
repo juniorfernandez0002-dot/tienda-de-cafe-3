@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Check, Flame, Leaf, PackageCheck, Plus, Star, Timer } from 'lucide-react';
-import { KALLPA_PRODUCTS, KALLPA_REVIEWS, KallpaProduct, formatPEN } from '../data/kallpaData';
+import { KALLPA_PRODUCTS, KALLPA_REVIEWS, KallpaProduct } from '../data/kallpaData';
 import { useStore } from '../context/StoreContext';
 import { useLang } from '../context/LangContext';
 import { HeroStage } from '../components/HeroStage';
@@ -20,6 +20,7 @@ const TABS = [
 
 function PackBuilder() {
   const { addBundlePack } = useStore();
+  const { tr, formatPrice } = useLang();
   const options = KALLPA_PRODUCTS.filter((p) => !p.isPack && !p.isDrip);
   const [slots, setSlots] = useState<(KallpaProduct | null)[]>([null, null, null]);
   const filled = slots.filter(Boolean) as KallpaProduct[];
@@ -38,9 +39,9 @@ function PackBuilder() {
       <ScrollReveal>
         <div className="rounded-[2rem] bg-[#1B4D3E] text-[#FAF6F0] p-8 sm:p-12 grid lg:grid-cols-2 gap-10 items-center">
           <div className="flex flex-col gap-4">
-            <span className="self-start px-3 py-1 rounded-full bg-[#F4A922] text-[#18110E] text-[11px] font-extrabold">ARMA TU PACK</span>
+            <span className="self-start px-3 py-1 rounded-full bg-[#F4A922] text-[#18110E] text-[11px] font-extrabold">{tr('ARMA TU PACK', 'BUILD YOUR PACK')}</span>
             <h2 className="font-display text-4xl sm:text-5xl font-extrabold leading-tight">
-              Elige 3 cafés y <span className="italic text-[#F4A922]">ahorra 20%</span>
+              {tr('Elige 3 cafés y', 'Pick 3 coffees &')} <span className="italic text-[#F4A922]">{tr('ahorra 20%', 'save 20%')}</span>
             </h2>
             <div className="flex flex-wrap gap-2 pt-2">
               {options.map((p) => (
@@ -67,14 +68,14 @@ function PackBuilder() {
               ))}
             </div>
             <div className="flex items-center justify-between text-sm font-bold">
-              <span>Ahorras <span className="font-mono-num text-[#F4A922]">{formatPEN(saving)}</span></span>
-              <span className="font-mono-num text-2xl">{formatPEN(base - saving)}</span>
+              <span>{tr('Ahorras', 'You save')} <span className="font-mono-num text-[#F4A922]">{formatPrice(saving)}</span></span>
+              <span className="font-mono-num text-2xl">{formatPrice(base - saving)}</span>
             </div>
             <div className="flex gap-3">
-              <button type="button" onClick={() => setSlots([null, null, null])} className="px-5 py-3 rounded-xl border border-white/40 text-sm font-bold cursor-pointer">Reiniciar</button>
+              <button type="button" onClick={() => setSlots([null, null, null])} className="px-5 py-3 rounded-xl border border-white/40 text-sm font-bold cursor-pointer">{tr('Reiniciar', 'Reset')}</button>
               <button type="button" disabled={!full} onClick={() => { addBundlePack(filled); setSlots([null, null, null]); }}
                 className="flex-1 py-3 rounded-xl bg-[#E6482E] hover:bg-[#C93A22] disabled:opacity-45 disabled:cursor-not-allowed text-white font-extrabold text-sm cursor-pointer">
-                {full ? 'Agregar Pack al Carrito' : `Elige ${3 - filled.length} más`}
+                {full ? tr('Agregar Pack al Carrito', 'Add Pack to Cart') : tr(`Elige ${3 - filled.length} más`, `Pick ${3 - filled.length} more`)}
               </button>
             </div>
           </div>

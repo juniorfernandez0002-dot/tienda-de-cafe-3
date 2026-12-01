@@ -1,12 +1,18 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
 export type Lang = 'es' | 'en';
+export type Currency = 'PEN' | 'USD';
+export const USD_RATE = 3.75;
 
 interface LangContextType {
   lang: Lang;
   setLang: (l: Lang) => void;
   toggleLang: () => void;
+  currency: Currency;
+  setCurrency: (c: Currency) => void;
+  toggleCurrency: () => void;
   tr: (es: string, en: string) => string;
+  formatPrice: (amountPEN: number) => string;
 }
 
 const LangContext = createContext<LangContextType | null>(null);
@@ -54,12 +60,21 @@ export function UsaFlag({ width = 20, height = 14 }: { width?: number; height?: 
 }
 
 export function LangProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLang] = useState<Lang>(() => {
+  const [lang, setLangState] = useState<Lang>(() => {
     try {
-      const saved = localStorage.getItem('kallpa_lang_v1');
-      return saved === 'en' ? 'en' : 'es';
+      return localStorage.getItem('kallpa_lang_v1') === 'en' ? 'en' : 'es';
     } catch {
       return 'es';
+    }
+  });
+
+  const [currency, setCurrency] = useState<Currency>(() => {
+    try {
+      const saved = localStorage.getItem('kallpa_currency_v1');
+      if (saved === 'USD' || saved === 'PEN') return saved;
+      return localStorage.getItem('kallpa_lang_v1') === 'en' ? 'USD' : 'PEN';
+    } catch {
+      return 'PEN';
     }
   });
 
@@ -71,11 +86,34 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
     }
   }, [lang]);
 
-  const toggleLang = () => setLang((prev) => (prev === 'es' ? 'en' : 'es'));
+  useEffect(() => {
+    try {
+      localStorage.setItem('kallpa_currency_v1', currency);
+    } catch {
+      // ignore
+    }
+  }, [currency]);
+
+  const setLang = (next: Lang) => {
+    setLangState(next);
+    setCurrency(next === 'en' ? 'USD' : 'PEN');
+  };
+
+  const toggleLang = () => setLang(lang === 'es' ? 'en' : 'es');
+  const toggleCurrency = () => setCurrency((c) => (c === 'PEN' ? 'USD' : 'PEN'));
   const tr = (es: string, en: string) => (lang === 'en' ? en : es);
 
+  const formatPrice = (amountPEN: number) => {
+    if (currency === 'USD') {
+      return `$${(amountPEN / USD_RATE).toFixed(2)}`;
+    }
+    return `S/ ${amountPEN.toFixed(2)}`;
+  };
+
   return (
-    <LangContext.Provider value={{ lang, setLang, toggleLang, tr }}>
+    <LangContext.Provider
+      value={{ lang, setLang, toggleLang, currency, setCurrency, toggleCurrency, tr, formatPrice }}
+    >
       {children}
     </LangContext.Provider>
   );

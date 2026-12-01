@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ChevronDown, Gift, Menu, ShoppingBag, Truck, X } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { SpainFlag, UsaFlag, useLang } from '../context/LangContext';
-import { KALLPA_PRODUCTS, formatPEN } from '../data/kallpaData';
+import { KALLPA_PRODUCTS, localizeProduct } from '../data/kallpaData';
 import { CountdownTimer } from './MotionPrimitives';
 import { KallpaLogo } from './KallpaLogo';
 
@@ -48,7 +48,7 @@ interface Wipe {
 
 export function Navbar() {
   const { totalItems, subtotal, setCartOpen, openPromoModal, applyCoupon, activeCoupon } = useStore();
-  const { lang, toggleLang, tr } = useLang();
+  const { lang, toggleLang, currency, toggleCurrency, tr, formatPrice } = useLang();
   const location = useLocation();
   const labelMap: Record<string, string> = {
     '/': tr('Inicio', 'Home'),
@@ -153,7 +153,7 @@ export function Navbar() {
                 <motion.span animate={{ x: [0, 4, 0] }} transition={{ duration: 1.6, repeat: Infinity }}>
                   <Truck size={14} className="text-[#F4A922]" />
                 </motion.span>
-                {tr('Envío GRATIS desde S/ 99', 'FREE Shipping from S/ 99')}
+                {tr(`Envío GRATIS desde ${formatPrice(99)}`, `FREE Shipping from ${formatPrice(99)}`)}
               </span>
               <span className="sm:hidden inline-flex items-center gap-1.5">
                 <motion.span
@@ -165,7 +165,7 @@ export function Navbar() {
                 </motion.span>
                 <span className="flex flex-col leading-[1.1]">
                   <b className="text-[10.5px] tracking-wide font-extrabold">{tr('ENVÍO GRATIS', 'FREE SHIPPING')}</b>
-                  <span className="text-[10px] text-[#F4A922] font-bold">{tr('desde S/ 99', 'from S/ 99')}</span>
+                  <span className="text-[10px] text-[#F4A922] font-bold">{tr(`desde ${formatPrice(99)}`, `from ${formatPrice(99)}`)}</span>
                 </span>
               </span>
             </div>
@@ -183,7 +183,7 @@ export function Navbar() {
                 onClick={() => applyCoupon('KALLPA20')}
                 className="px-2.5 py-1 rounded-full bg-[#E6482E] hover:bg-[#C93A22] font-mono-num font-bold cursor-pointer transition-colors whitespace-nowrap"
               >
-                {activeCoupon === 'KALLPA20' ? 'KALLPA20 activo' : 'KALLPA20 · -20%'}
+                {activeCoupon === 'KALLPA20' ? tr('KALLPA20 activo', 'KALLPA20 active') : 'KALLPA20 · -20%'}
               </button>
             </div>
 
@@ -308,6 +308,14 @@ export function Navbar() {
             <div className="flex items-center gap-2">
               <button
                 type="button"
+                onClick={toggleCurrency}
+                title={tr('Cambiar moneda (S/ / USD)', 'Switch currency (PEN / USD)')}
+                className="hidden sm:inline-flex items-center px-2.5 py-2 rounded-full border border-[#D7C8B8] hover:border-[#18110E] bg-white text-[#18110E] text-xs font-mono-num font-extrabold cursor-pointer transition-colors"
+              >
+                {currency === 'PEN' ? 'S/' : '$ USD'}
+              </button>
+              <button
+                type="button"
                 onClick={toggleLang}
                 title={lang === 'es' ? 'Switch to English (US)' : 'Cambiar a Español (ES)'}
                 className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-full border border-[#D7C8B8] hover:border-[#18110E] bg-white text-[#18110E] text-xs font-extrabold cursor-pointer transition-colors"
@@ -340,7 +348,7 @@ export function Navbar() {
                 aria-label={`Abrir carrito, ${totalItems} productos`}
               >
                 <ShoppingBag size={16} />
-                <span className="hidden lg:inline font-mono-num text-xs">{formatPEN(subtotal)}</span>
+                <span className="hidden lg:inline font-mono-num text-xs">{formatPrice(subtotal)}</span>
                 <span className="min-w-6 h-6 px-1.5 rounded-full bg-[#FAF6F0] text-[#E6482E] text-xs font-extrabold flex items-center justify-center">
                   {totalItems}
                 </span>
@@ -396,15 +404,15 @@ export function Navbar() {
                       <div className="h-32 flex items-end justify-center">
                         <img src={CUTS[p.slug]} alt="" className="h-full w-auto object-contain group-hover:-translate-y-1.5 group-hover:scale-105 transition-transform duration-300" />
                       </div>
-                      <p className="font-display font-bold text-sm mt-2 text-[#18110E]">{p.name.replace('Kallpa ', '')}</p>
-                      <p className="font-mono-num text-xs text-[#E6482E] font-bold">{formatPEN(p.price)}</p>
+                      <p className="font-display font-bold text-sm mt-2 text-[#18110E]">{localizeProduct(p, lang).name.replace('Kallpa ', '')}</p>
+                      <p className="font-mono-num text-xs text-[#E6482E] font-bold">{formatPrice(p.price)}</p>
                     </Link>
                   ))}
                   <Link to="/tienda" className="rounded-2xl bg-[#18110E] text-[#FAF6F0] p-4 flex flex-col justify-between group">
-                    <span className="text-[10px] font-extrabold tracking-widest text-[#F4A922]">CATÁLOGO</span>
-                    <span className="font-display text-2xl font-extrabold leading-tight">Ver todos los cafés</span>
+                    <span className="text-[10px] font-extrabold tracking-widest text-[#F4A922]">{tr('CATÁLOGO', 'CATALOG')}</span>
+                    <span className="font-display text-2xl font-extrabold leading-tight">{tr('Ver todos los cafés', 'View all coffees')}</span>
                     <span className="inline-flex items-center gap-1.5 text-xs font-bold group-hover:gap-3 transition-all">
-                      Explorar <ArrowRight size={14} />
+                      {tr('Explorar', 'Explore')} <ArrowRight size={14} />
                     </span>
                   </Link>
                 </div>
@@ -468,10 +476,10 @@ export function Navbar() {
                           <img src={p.image} alt="" className="w-full h-full object-cover group-hover:scale-[1.07] transition-transform duration-500" />
                         </div>
                         <div className="p-2.5">
-                          <p className="font-display font-bold text-[13px] leading-tight text-[#18110E] line-clamp-2">{p.name}</p>
+                          <p className="font-display font-bold text-[13px] leading-tight text-[#18110E] line-clamp-2">{localizeProduct(p, lang).name}</p>
                           <p className="font-mono-num text-sm font-bold text-[#E6482E] mt-1">
-                            {formatPEN(p.price)}{' '}
-                            <span className="text-[10px] text-[#9A8A80] line-through font-normal">{formatPEN(p.compareAtPrice)}</span>
+                            {formatPrice(p.price)}{' '}
+                            <span className="text-[10px] text-[#9A8A80] line-through font-normal">{formatPrice(p.compareAtPrice)}</span>
                           </p>
                         </div>
                       </a>

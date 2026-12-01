@@ -7,28 +7,12 @@ import { BrandIcon, MastercardMark, PlinBadge, YapeBadge, brandHex } from './Bra
 import { KallpaLogo } from './KallpaLogo';
 import { useLang } from '../context/LangContext';
 
-const STATS = [
-  { v: '+12,400', l: 'clientes felices' },
-  { v: '4.9 / 5', l: 'en 1,850 reseñas' },
-  { v: '24 h', l: 'entrega en Lima' },
-  { v: '100%', l: 'café peruano' },
-];
-
-const TRUST = [
-  { i: Truck, t: 'Envío gratis desde S/ 99', d: 'Lima Metropolitana y Callao' },
-  { i: Leaf, t: 'Tostado cada semana', d: 'Lotes pequeños, siempre fresco' },
-  { i: ShieldCheck, t: 'Compra protegida', d: 'Cambio o devolución en 7 días' },
-  { i: Star, t: 'Productores aliados', d: 'Comercio justo en 3 regiones' },
-];
-
 const SOCIALS: { k: 'Instagram' | 'Facebook' | 'TikTok' | 'YouTube'; n: string; s: string }[] = [
   { k: 'Instagram', n: 'Instagram', s: '@kallpa.cafe' },
   { k: 'Facebook', n: 'Facebook', s: 'KallpaCafePE' },
   { k: 'TikTok', n: 'TikTok', s: '@kallpacafe' },
   { k: 'YouTube', n: 'YouTube', s: 'Kallpa Cafe' },
 ];
-
-
 
 function FakeLink({ children }: { children: React.ReactNode }) {
   return (
@@ -52,9 +36,23 @@ function ColTitle({ children }: { children: React.ReactNode }) {
 }
 
 export function Footer() {
-  const { tr } = useLang();
+  const { tr, formatPrice } = useLang();
   const [email, setEmail] = useState('');
   const [sent, setSent] = useState(false);
+
+  const stats = [
+    { v: '+12,400', l: tr('clientes felices', 'happy customers') },
+    { v: '4.9 / 5', l: tr('en 1,850 reseñas', 'across 1,850 reviews') },
+    { v: '24 h', l: tr('entrega en Lima', 'delivery in Lima') },
+    { v: '100%', l: tr('café peruano', 'Peruvian coffee') },
+  ];
+
+  const trust = [
+    { i: Truck, t: tr(`Envío gratis desde ${formatPrice(99)}`, `Free shipping from ${formatPrice(99)}`), d: tr('Lima Metropolitana y Callao', 'Lima Metro & Callao') },
+    { i: Leaf, t: tr('Tostado cada semana', 'Roasted weekly'), d: tr('Lotes pequeños, siempre fresco', 'Small batches, always fresh') },
+    { i: ShieldCheck, t: tr('Compra protegida', 'Protected purchase'), d: tr('Cambio o devolución en 7 días', '7-day exchange or return') },
+    { i: Star, t: tr('Productores aliados', 'Partner farmers'), d: tr('Comercio justo en 3 regiones', 'Fair trade across 3 regions') },
+  ];
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -68,7 +66,7 @@ export function Footer() {
       {/* ===== franja de cifras ===== */}
       <div className="bg-[#E6482E] text-[#FAF6F0]">
         <div className="max-w-7xl mx-auto px-4 py-6 grid grid-cols-2 md:grid-cols-4 gap-4">
-          {STATS.map((s) => (
+          {stats.map((s) => (
             <div key={s.l} className="text-center md:text-left">
               <p className="font-display text-3xl sm:text-4xl font-black leading-none">{s.v}</p>
               <p className="text-xs sm:text-sm font-bold opacity-90 mt-1">{s.l}</p>
@@ -83,30 +81,39 @@ export function Footer() {
           <div>
             <span className="text-[11px] font-extrabold tracking-widest text-[#F4A922]">CLUB KALLPA</span>
             <h3 className="font-display text-3xl sm:text-4xl font-extrabold text-[#FAF6F0] leading-tight mt-1">
-              Recibe <span className="italic text-[#F4A922]">10% OFF</span> y ofertas antes que nadie
+              {tr('Recibe', 'Get')} <span className="italic text-[#F4A922]">10% OFF</span>{' '}
+              {tr('y ofertas antes que nadie', '& early access deals')}
             </h3>
-            <p className="text-sm mt-2">Lanzamientos de micro-lotes, packs flash y guías de preparación. Sin spam, lo prometemos.</p>
+            <p className="text-sm mt-2">
+              {tr(
+                'Lanzamientos de micro-lotes, packs flash y guías de preparación. Sin spam, lo prometemos.',
+                'Micro-lot drops, flash packs, and brew guides. Zero spam, promised.'
+              )}
+            </p>
           </div>
           {sent ? (
             <p className="rounded-2xl bg-[#1B4D3E] text-[#FAF6F0] font-bold text-sm px-5 py-4">
-              ¡Gracias! Revisa tu correo: tu cupón de bienvenida ya va en camino.
+              {tr(
+                '¡Gracias! Revisa tu correo: tu cupón de bienvenida ya va en camino.',
+                'Thank you! Check your inbox: your welcome coupon is on the way.'
+              )}
             </p>
           ) : (
             <form onSubmit={submit} className="flex flex-col sm:flex-row gap-3">
-              <label className="sr-only" htmlFor="news-email">Correo electrónico</label>
+              <label className="sr-only" htmlFor="news-email">{tr('Correo electrónico', 'Email')}</label>
               <input
                 id="news-email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="tucorreo@ejemplo.com"
+                placeholder={tr('tucorreo@ejemplo.com', 'you@example.com')}
                 className="flex-1 px-5 py-3.5 rounded-xl bg-[#FAF6F0] text-[#18110E] text-sm outline-none focus:ring-2 focus:ring-[#F4A922]"
               />
               <button
                 type="submit"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#E6482E] hover:bg-[#F25A3F] text-white font-extrabold text-sm cursor-pointer transition-colors"
               >
-                Suscribirme <Send size={15} />
+                {tr('Suscribirme', 'Subscribe')} <Send size={15} />
               </button>
             </form>
           )}
@@ -116,7 +123,7 @@ export function Footer() {
       {/* ===== garantías (banda oscura) ===== */}
       <div className="mt-14 bg-[#0B0807] border-y border-white/10">
         <div className="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {TRUST.map((t) => (
+          {trust.map((t) => (
             <div key={t.t} className="flex items-center gap-3 rounded-2xl bg-[#1A1411] border border-white/10 px-4 py-4">
               <span className="shrink-0 w-11 h-11 rounded-xl bg-[#E6482E] text-white flex items-center justify-center">
                 <t.i size={20} />
@@ -135,8 +142,10 @@ export function Footer() {
         <div className="lg:col-span-4 flex flex-col gap-5">
           <KallpaLogo light />
           <p className="text-sm max-w-sm">
-            Tostaduría urbana peruana. Compramos directo a familias cafetaleras de Junín, Pasco y
-            Cusco, tostamos cada semana en Lima y enviamos en 24 horas a todo el país.
+            {tr(
+              'Tostaduría urbana peruana. Compramos directo a familias cafetaleras de Junín, Pasco y Cusco, tostamos cada semana en Lima y enviamos en 24 horas a todo el país.',
+              'Peruvian urban roastery. Direct trade with farming families in Junín, Pasco, and Cusco, roasted weekly in Lima with 24h shipping.'
+            )}
           </p>
           <div className="flex flex-wrap gap-2.5">
             {SOCIALS.map((s) => (
@@ -155,45 +164,45 @@ export function Footer() {
             ))}
           </div>
           <div className="flex flex-wrap gap-2 text-[11px] font-bold">
-            <span className="px-3 py-1.5 rounded-full border border-white/15">Tostado esta semana</span>
-            <span className="px-3 py-1.5 rounded-full border border-white/15">100% peruano</span>
+            <span className="px-3 py-1.5 rounded-full border border-white/15">{tr('Tostado esta semana', 'Roasted this week')}</span>
+            <span className="px-3 py-1.5 rounded-full border border-white/15">{tr('100% peruano', '100% Peruvian')}</span>
           </div>
         </div>
 
         <div className="lg:col-span-2 flex flex-col gap-2 text-sm">
-          <ColTitle>Comprar</ColTitle>
-          <Link to="/tienda" className="hover:text-[#F4A922] transition-colors w-fit">Todos los cafés</Link>
-          <Link to="/ofertas" className="hover:text-[#F4A922] transition-colors w-fit">Ofertas y Packs</Link>
-          <Link to="/producto/mega-pack-degustacion-3x" className="hover:text-[#F4A922] transition-colors w-fit">Mega Pack 3x</Link>
+          <ColTitle>{tr('Comprar', 'Shop')}</ColTitle>
+          <Link to="/tienda" className="hover:text-[#F4A922] transition-colors w-fit">{tr('Todos los cafés', 'All coffees')}</Link>
+          <Link to="/ofertas" className="hover:text-[#F4A922] transition-colors w-fit">{tr('Ofertas y Packs', 'Deals & Packs')}</Link>
+          <Link to="/producto/mega-pack-degustacion-3x" className="hover:text-[#F4A922] transition-colors w-fit">{tr('Mega Pack 3x', '3x Mega Pack')}</Link>
           <Link to="/producto/kallpa-drip-box-10" className="hover:text-[#F4A922] transition-colors w-fit">Drip Box</Link>
-          <FakeLink>Tarjetas de regalo</FakeLink>
-          <FakeLink>Suscripción Club</FakeLink>
+          <FakeLink>{tr('Tarjetas de regalo', 'Gift cards')}</FakeLink>
+          <FakeLink>{tr('Suscripción Club', 'Club subscription')}</FakeLink>
         </div>
 
         <div className="lg:col-span-2 flex flex-col gap-2 text-sm">
-          <ColTitle>Ayuda</ColTitle>
-          <FakeLink>Seguir mi pedido</FakeLink>
-          <FakeLink>Envíos y entregas</FakeLink>
-          <FakeLink>Cambios y devoluciones</FakeLink>
-          <FakeLink>Guía de molienda</FakeLink>
-          <FakeLink>Preguntas frecuentes</FakeLink>
-          <FakeLink>Libro de Reclamaciones</FakeLink>
+          <ColTitle>{tr('Ayuda', 'Help')}</ColTitle>
+          <FakeLink>{tr('Seguir mi pedido', 'Track my order')}</FakeLink>
+          <FakeLink>{tr('Envíos y entregas', 'Shipping & delivery')}</FakeLink>
+          <FakeLink>{tr('Cambios y devoluciones', 'Returns & exchanges')}</FakeLink>
+          <FakeLink>{tr('Guía de molienda', 'Grind guide')}</FakeLink>
+          <FakeLink>{tr('Preguntas frecuentes', 'FAQ')}</FakeLink>
+          <FakeLink>{tr('Libro de Reclamaciones', 'Complaints book')}</FakeLink>
         </div>
 
         <div className="lg:col-span-2 flex flex-col gap-2 text-sm">
           <ColTitle>Kallpa</ColTitle>
-          <Link to="/nosotros" className="hover:text-[#F4A922] transition-colors w-fit">Nosotros · Misión y Visión</Link>
-          <Link to="/contacto" className="hover:text-[#F4A922] transition-colors w-fit">Contacto</Link>
-          <FakeLink>Productores aliados</FakeLink>
-          <FakeLink>Nuestra tostaduría</FakeLink>
-          <FakeLink>Ventas al por mayor</FakeLink>
+          <Link to="/nosotros" className="hover:text-[#F4A922] transition-colors w-fit">{tr('Nosotros · Misión y Visión', 'About Us · Mission & Vision')}</Link>
+          <Link to="/contacto" className="hover:text-[#F4A922] transition-colors w-fit">{tr('Contacto', 'Contact')}</Link>
+          <FakeLink>{tr('Productores aliados', 'Partner farmers')}</FakeLink>
+          <FakeLink>{tr('Nuestra tostaduría', 'Our roastery')}</FakeLink>
+          <FakeLink>{tr('Ventas al por mayor', 'Wholesale B2B')}</FakeLink>
           <Link to="/login" className="text-[#F4A922] font-bold hover:underline w-fit">
-            Iniciar Sesión
+            {tr('Iniciar Sesión', 'Sign In')}
           </Link>
         </div>
 
         <div className="lg:col-span-2 flex flex-col gap-3 text-sm">
-          <ColTitle>Contacto</ColTitle>
+          <ColTitle>{tr('Contacto', 'Contact')}</ColTitle>
           <a
             href="https://wa.me/51999888777"
             target="_blank"
@@ -207,7 +216,7 @@ export function Footer() {
           </a>
           <span className="flex items-start gap-2"><Mail size={15} className="mt-0.5 shrink-0 text-[#F4A922]" /> hola@kallpacafe.pe</span>
           <span className="flex items-start gap-2"><MapPin size={15} className="mt-0.5 shrink-0 text-[#F4A922]" /> Av. Larco 1150, Miraflores, Lima</span>
-          <span className="flex items-start gap-2"><Clock size={15} className="mt-0.5 shrink-0 text-[#F4A922]" /> Lun–Sáb 8:00 – 19:00<br />Dom 9:00 – 14:00</span>
+          <span className="flex items-start gap-2"><Clock size={15} className="mt-0.5 shrink-0 text-[#F4A922]" /> {tr('Lun–Sáb 8:00 – 19:00', 'Mon–Sat 8:00 – 19:00')}<br />{tr('Dom 9:00 – 14:00', 'Sun 9:00 – 14:00')}</span>
         </div>
       </div>
 
@@ -230,7 +239,7 @@ export function Footer() {
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 hover:bg-[#E6482E] hover:border-[#E6482E] text-xs font-bold cursor-pointer transition-colors"
           >
-            Volver arriba <ArrowUp size={14} />
+            {tr('Volver arriba', 'Back to top')} <ArrowUp size={14} />
           </button>
         </div>
       </div>
@@ -238,15 +247,15 @@ export function Footer() {
       {/* ===== legal + crédito ===== */}
       <div className="border-t border-white/10 bg-black/20">
         <div className="max-w-7xl mx-auto px-4 py-5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#8C7B6E]">
-          <p>© 2026 KALLPA CAFÉ S.A.C. · RUC 20601234567 · Todos los derechos reservados.</p>
+          <p>{tr('© 2026 KALLPA CAFÉ S.A.C. · RUC 20601234567 · Todos los derechos reservados.', '© 2026 KALLPA CAFÉ S.A.C. · Tax ID 20601234567 · All rights reserved.')}</p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <FakeLink>Términos y condiciones</FakeLink>
-            <FakeLink>Política de privacidad</FakeLink>
-            <FakeLink>Política de cookies</FakeLink>
+            <FakeLink>{tr('Términos y condiciones', 'Terms & Conditions')}</FakeLink>
+            <FakeLink>{tr('Política de privacidad', 'Privacy Policy')}</FakeLink>
+            <FakeLink>{tr('Política de cookies', 'Cookie Policy')}</FakeLink>
           </div>
         </div>
         <div className="max-w-7xl mx-auto px-4 pb-5 text-center text-[11px] text-[#6B5B4F]">
-          Desarrollado por{' '}
+          {tr('Desarrollado por', 'Developed by')}{' '}
           <a
             href="https://myfriendinc.com"
             target="_blank"

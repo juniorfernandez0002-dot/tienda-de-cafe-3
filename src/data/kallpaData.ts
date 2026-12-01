@@ -568,3 +568,205 @@ export const KALLPA_REVIEWS = [
   },
 ];
 
+
+
+export interface ProductEnTranslation {
+  name: string;
+  badge?: string;
+  chipLabel?: string;
+  process: string;
+  tastingNotes: string[];
+  shortDescription: string;
+  description: string;
+  brewGuide: {
+    method: string;
+    dose: string;
+    waterTemp: string;
+    time: string;
+    ratio: string;
+  };
+}
+
+export const PRODUCT_EN: Record<string, ProductEnTranslation> = {
+  'kallpa-fuego': {
+    name: 'Kallpa Fuego Espresso',
+    badge: '-25% FLASH',
+    process: 'Golden Honey',
+    tastingNotes: ['70% Dark Chocolate', 'Toffee', 'Roasted Hazelnut'],
+    shortDescription: 'Thick, sweet crema crafted for espresso, moka pot, and velvety lattes.',
+    description:
+      'Our flagship blend roasted weekly in Lima for maximum crema, rich panela sweetness, and zero burnt bitterness.',
+    brewGuide: {
+      method: 'Espresso / Moka Pot',
+      dose: '18g fine grind',
+      waterTemp: '93 °C',
+      time: '27 – 30 sec',
+      ratio: '1:2 (36g yield)',
+    },
+  },
+  'kallpa-selva': {
+    name: 'Kallpa Selva Alta',
+    badge: 'BEST SELLER',
+    process: 'High-Altitude Washed',
+    tastingNotes: ['Tangerine', 'Panela', 'Pure Cacao'],
+    shortDescription: 'Our house favorite: smooth, sweet, and versatile for any brewer.',
+    description:
+      'Hand-picked in Chanchamayo by partner farming families. Perfect balance between bright citrus acidity and creamy cacao body.',
+    brewGuide: {
+      method: 'V60 / Drip Brewer',
+      dose: '16g medium grind',
+      waterTemp: '92 °C',
+      time: '2:45 min',
+      ratio: '1:15 (240ml water)',
+    },
+  },
+  'kallpa-cusco': {
+    name: 'Kallpa Valle Sagrado',
+    badge: 'LIMITED EDITION',
+    process: 'Anaerobic Natural',
+    tastingNotes: ['Peach', 'Jasmine Blossom', 'Floral Honey'],
+    shortDescription: 'Competition-grade Cusco micro-lot with explosive floral aroma.',
+    description:
+      'Fermented 48 hours in cherry in the Sacred Valley slopes. Vibrant, clean, and fruity for pour-over and cold brew lovers.',
+    brewGuide: {
+      method: 'V60 / Chemex / AeroPress',
+      dose: '15g medium-fine',
+      waterTemp: '91 °C',
+      time: '2:30 min',
+      ratio: '1:16 (240ml water)',
+    },
+  },
+  'kallpa-mega-pack': {
+    name: '3x Tasting Mega Pack',
+    badge: 'SAVE $12',
+    process: 'Complete Collection Pack',
+    tastingNotes: ['70% Chocolate', 'Tangerine', 'Peach & Honey'],
+    shortDescription: 'Get our 3 flagship 250g origins with free express shipping.',
+    description:
+      'The smartest way to discover KALLPA: 750g total split across Fuego Espresso, Selva Alta, and Valle Sagrado.',
+    brewGuide: {
+      method: 'All brew methods',
+      dose: '16g per cup',
+      waterTemp: '92 °C',
+      time: '2:45 min',
+      ratio: '1:15',
+    },
+  },
+  'kallpa-drip-box': {
+    name: 'Kallpa Drip Box (10 Pouches)',
+    badge: 'NEW',
+    process: 'Nitrogen Sealed',
+    tastingNotes: ['Caramel', 'Sweet Orange', 'Cacao'],
+    shortDescription: '10 single-serve pour-over filters ready in 90 seconds anywhere.',
+    description:
+      'Freshly ground specialty coffee sealed in individual Japanese drip filters. Hang on your mug, pour hot water, enjoy in 90 seconds.',
+    brewGuide: {
+      method: 'Direct Mug Drip Filter',
+      dose: '1 pouch (12g)',
+      waterTemp: '92 °C',
+      time: '90 sec',
+      ratio: '180ml hot water',
+    },
+  },
+  'kallpa-pack-barista': {
+    name: 'Double Barista Pack (2 × 500g)',
+    badge: '-28% PRO PACK',
+    process: 'Honey + Washed',
+    tastingNotes: ['Chocolate', 'Panela', 'Walnut'],
+    shortDescription: '1 full kilo across two 500g valve-sealed bags for maximum freshness.',
+    description:
+      'Built for coffee-loving homes and studios. Combines 500g Fuego Espresso and 500g Selva Alta.',
+    brewGuide: {
+      method: 'Espresso / French Press / Drip',
+      dose: '18g',
+      waterTemp: '92 – 93 °C',
+      time: '30s – 3 min',
+      ratio: '1:2 to 1:15',
+    },
+  },
+  'kallpa-pasta-cacao-100': {
+    name: '100% Pure Cacao Paste (200g Bar)',
+    badge: '100% NATURAL',
+    chipLabel: '100% CACAO',
+    process: 'Stone Ground',
+    tastingNotes: ['Pure Cacao', 'Roasted Nuts', 'Natural Butter'],
+    shortDescription: '100% natural Cusco cacao paste, zero sugar or additives, 200g bar.',
+    description:
+      'Pure cacao liquor slowly stone-ground in Quillabamba. Preserves natural cacao butter and antioxidants for rich hot chocolate or snacking.',
+    brewGuide: {
+      method: 'Hot Chocolate or Chunks',
+      dose: '30g (2 squares)',
+      waterTemp: '85 °C in milk or water',
+      time: '2 min stirring',
+      ratio: '1:6',
+    },
+  },
+  'kallpa-choco-75': {
+    name: '75% Dark Chocolate Piura (85g)',
+    badge: 'PIURA ORIGIN',
+    chipLabel: '75% CACAO',
+    process: 'Bean-to-Bar',
+    tastingNotes: ['White Cacao', 'Red Berries', 'Cane Honey'],
+    shortDescription: 'Artisan 75% white cacao bar from Alto Piura sweetened with organic panela.',
+    description:
+      'Crafted from world-renowned Alto Piura fine aroma cacao. Smooth, fruity, and the ideal pairing for espresso or V60.',
+    brewGuide: {
+      method: 'Espresso or Pour-Over Pairing',
+      dose: '15g alongside your cup',
+      waterTemp: 'Room temperature',
+      time: 'Slow melt',
+      ratio: 'To taste',
+    },
+  },
+  'kallpa-choco-nibs': {
+    name: '70% Coffee Nibs & Maras Salt Bar',
+    badge: 'BARISTA EDITION',
+    chipLabel: '70% CACAO',
+    process: 'Bean-to-Bar',
+    tastingNotes: ['Coffee Nibs', 'Maras Pink Salt', 'Caramel'],
+    shortDescription: '70% Amazonian dark chocolate with roasted Fuego coffee nibs and Maras salt.',
+    description:
+      'A bar crafted for coffee lovers: 70% Peruvian cacao studded with crunchy Fuego Espresso nibs and mineral Maras pink salt.',
+    brewGuide: {
+      method: 'Energy Snack or Pairing',
+      dose: '20g',
+      waterTemp: 'Room temperature',
+      time: 'Direct enjoyment',
+      ratio: 'To taste',
+    },
+  },
+  'kallpa-pack-cafe-cacao': {
+    name: 'Ritual Pack: Selva Coffee + 100% Cacao',
+    badge: 'SAVE $6.70',
+    chipLabel: 'DUO PACK',
+    process: 'Washed Coffee + Stone Cacao',
+    tastingNotes: ['Tangerine', '100% Pure Cacao', 'Panela'],
+    shortDescription: 'Pairs our best-selling Selva Alta coffee with a 200g 100% Cacao Paste bar.',
+    description:
+      'The ultimate Peruvian morning ritual: 250g freshly roasted Selva Alta + 200g sugar-free 100% Cacao Paste from La Convención, Cusco.',
+    brewGuide: {
+      method: 'Filter Coffee + Hot Cacao',
+      dose: '16g coffee / 30g cacao',
+      waterTemp: '92 °C',
+      time: '2:45 min',
+      ratio: '1:15',
+    },
+  },
+};
+
+export function localizeProduct(p: KallpaProduct, lang: 'es' | 'en'): KallpaProduct {
+  if (lang === 'es') return p;
+  const t = PRODUCT_EN[p.id];
+  if (!t) return p;
+  return {
+    ...p,
+    name: t.name,
+    badge: t.badge ?? p.badge,
+    chipLabel: t.chipLabel ?? p.chipLabel,
+    process: t.process,
+    tastingNotes: t.tastingNotes,
+    shortDescription: t.shortDescription,
+    description: t.description,
+    brewGuide: t.brewGuide,
+  };
+}

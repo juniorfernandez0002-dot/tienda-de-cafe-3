@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, Smartphone, X } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { useLang } from '../context/LangContext';
 import { formatPEN } from '../data/kallpaData';
 import { BrandIcon } from './BrandIcons';
 
@@ -10,6 +11,7 @@ const PAYS: Pay[] = ['Yape', 'Plin', 'Tarjeta', 'WhatsApp'];
 
 export function CheckoutModal() {
   const { isCheckoutOpen, setCheckoutOpen, finalTotal, items, clearCart, activeCoupon } = useStore();
+  const { tr, formatPrice } = useLang();
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [address, setAddress] = useState('');
@@ -78,12 +80,12 @@ export function CheckoutModal() {
                   ))}
                 </div>
                 <div className="flex items-center justify-between text-lg font-extrabold">
-                  <span>Total a pagar</span>
-                  <span className="font-mono-num text-[#E6482E]">{formatPEN(finalTotal)}</span>
+                  <span>{tr('Total a pagar', 'Total due')}</span>
+                  <span className="font-mono-num text-[#E6482E]">{formatPrice(finalTotal)}</span>
                 </div>
                 <button type="button" disabled={!valid} onClick={submit}
                   className="w-full py-3.5 rounded-xl bg-[#E6482E] hover:bg-[#C93A22] disabled:opacity-45 disabled:cursor-not-allowed text-white font-extrabold text-sm cursor-pointer">
-                  Confirmar Pedido
+                  {tr('Confirmar Pedido', 'Confirm Order')}
                 </button>
               </div>
             )}

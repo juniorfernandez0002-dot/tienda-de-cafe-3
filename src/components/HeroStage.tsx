@@ -4,7 +4,7 @@ import {
   AnimatePresence, motion, useMotionValue, useSpring, useTransform,
 } from 'framer-motion';
 import { ArrowRight, Flame, ShoppingBag, Star } from 'lucide-react';
-import { KALLPA_PRODUCTS, formatPEN } from '../data/kallpaData';
+import { KALLPA_PRODUCTS } from '../data/kallpaData';
 import { useStore } from '../context/StoreContext';
 import { useLang } from '../context/LangContext';
 
@@ -60,7 +60,7 @@ const DURATION = 7000;
 
 export function HeroStage() {
   const { addToCart } = useStore();
-  const { lang, tr } = useLang();
+  const { lang, tr, formatPrice } = useLang();
   const [idx, setIdx] = useState(0);
   const [prev, setPrev] = useState(0);
   const ref = useRef<HTMLElement>(null);
@@ -175,8 +175,8 @@ export function HeroStage() {
               </p>
 
               <div className="flex items-end gap-3">
-                <span className="font-mono-num text-4xl font-bold">{formatPEN(p.price)}</span>
-                <span className="font-mono-num text-lg line-through opacity-60 mb-1">{formatPEN(p.compareAtPrice)}</span>
+                <span className="font-mono-num text-4xl font-bold">{formatPrice(p.price)}</span>
+                <span className="font-mono-num text-lg line-through opacity-60 mb-1">{formatPrice(p.compareAtPrice)}</span>
                 <span className="mb-1.5 px-2 py-0.5 rounded-md bg-[#18110E] text-[#FAF6F0] text-xs font-extrabold">-{p.discountPct}%</span>
               </div>
 
@@ -212,7 +212,7 @@ export function HeroStage() {
             <defs><path id="circ" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0" /></defs>
             <circle cx="100" cy="100" r="96" fill={s.chip} />
             <text fontSize="15" fontWeight="800" letterSpacing="3" fill={s.chip === '#F4A922' ? '#18110E' : '#FAF6F0'}>
-              <textPath href="#circ">TOSTADO ESTA SEMANA · ENVÍO GRATIS · </textPath>
+              <textPath href="#circ">{tr('TOSTADO ESTA SEMANA · ENVÍO GRATIS · ', 'ROASTED THIS WEEK · FREE SHIPPING · ')}</textPath>
             </text>
             <text x="100" y="112" textAnchor="middle" fontSize="38" fontWeight="800" fill={s.chip === '#F4A922' ? '#18110E' : '#F4A922'}>-{p.discountPct}%</text>
           </motion.svg>
