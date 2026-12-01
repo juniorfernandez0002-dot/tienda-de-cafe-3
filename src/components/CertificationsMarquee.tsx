@@ -1,3 +1,5 @@
+import { useLang } from '../context/LangContext';
+
 const CERTS = [
   { src: '/certifications/logo-organico-inter.png', alt: 'Certificación Orgánica Internacional' },
   { src: '/certifications/logo-organico-nacional.svg', alt: 'Certificación Orgánica Nacional' },
@@ -8,16 +10,17 @@ const CERTS = [
 ];
 
 export function CertificationsMarquee() {
+  const { tr } = useLang();
   const repeated = [...CERTS, ...CERTS, ...CERTS];
 
   return (
     <section
-      aria-label="Certificaciones"
+      aria-label={tr('Certificaciones', 'Certifications')}
       className="relative z-10 border-y border-stone-200/70 bg-white py-8"
     >
       <div className="max-w-7xl mx-auto px-4 mb-5 text-center">
         <span className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#7A6A60]">
-          Certificaciones y Avales de Origen
+          {tr('Certificaciones y Avales de Origen', 'Certifications & Origin Seals')}
         </span>
       </div>
       <div className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">

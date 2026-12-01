@@ -6,6 +6,7 @@ import {
 import { ArrowRight, Flame, ShoppingBag, Star } from 'lucide-react';
 import { KALLPA_PRODUCTS, formatPEN } from '../data/kallpaData';
 import { useStore } from '../context/StoreContext';
+import { useLang } from '../context/LangContext';
 
 interface Stage {
   slug: string;
@@ -16,32 +17,42 @@ interface Stage {
   chip: string;
   cut: string;
   headline: string;
+  headlineEn: string;
   italic: string;
+  italicEn: string;
   blurb: string;
+  blurbEn: string;
   sticker: string;
+  stickerEn: string;
 }
 
 const STAGES: Stage[] = [
   {
     slug: 'fuego-espresso', word: 'FUEGO', bg: '#E6482E', ink: '#FAF6F0', accent: '#F4A922',
     chip: '#18110E', cut: '/images/kallpa/cut-fuego-espresso.png',
-    headline: 'Despierta con', italic: 'crema de verdad.',
+    headline: 'Despierta con', headlineEn: 'Wake up to',
+    italic: 'crema de verdad.', italicEn: 'real golden crema.',
     blurb: 'Espresso intenso con notas a chocolate y toffee. Tostado esta semana en Lima.',
-    sticker: 'ESPRESSO',
+    blurbEn: 'Bold espresso with dark chocolate and toffee notes. Freshly roasted in Lima.',
+    sticker: 'ESPRESSO', stickerEn: 'ESPRESSO',
   },
   {
     slug: 'selva-alta-chanchamayo', word: 'SELVA', bg: '#1B4D3E', ink: '#FAF6F0', accent: '#F4A922',
     chip: '#F4A922', cut: '/images/kallpa/cut-selva-alta.png',
-    headline: 'El favorito que', italic: 'todos repiten.',
+    headline: 'El favorito que', headlineEn: 'The crowd favorite',
+    italic: 'todos repiten.', italicEn: 'everyone reorders.',
     blurb: 'Mandarina, panela y cacao de Chanchamayo. Dulce, redondo y fácil de amar.',
-    sticker: 'MÁS VENDIDO',
+    blurbEn: 'Sweet tangerine, panela, and Chanchamayo cacao. Smooth, balanced, and vibrant.',
+    sticker: 'MÁS VENDIDO', stickerEn: 'BEST SELLER',
   },
   {
     slug: 'valle-sagrado-cusco', word: 'CUSCO', bg: '#F4A922', ink: '#18110E', accent: '#E6482E',
     chip: '#18110E', cut: '/images/kallpa/cut-valle-sagrado.png',
-    headline: 'Micro-lote de', italic: '89.5 puntos.',
+    headline: 'Micro-lote de', headlineEn: 'Rare micro-lot',
+    italic: '89.5 puntos.', italicEn: '89.5 SCA pts.',
     blurb: 'Durazno, jazmín y miel de Quillabamba. Solo quedan unas pocas bolsas.',
-    sticker: 'EDICIÓN LIMITADA',
+    blurbEn: 'Ripe peach, jasmine, and honey from Quillabamba. Only a few bags left.',
+    sticker: 'EDICIÓN LIMITADA', stickerEn: 'LIMITED EDITION',
   },
 ];
 
@@ -49,6 +60,7 @@ const DURATION = 7000;
 
 export function HeroStage() {
   const { addToCart } = useStore();
+  const { lang, tr } = useLang();
   const [idx, setIdx] = useState(0);
   const [prev, setPrev] = useState(0);
   const ref = useRef<HTMLElement>(null);
@@ -149,14 +161,18 @@ export function HeroStage() {
                 className="self-start inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-extrabold tracking-widest"
                 style={{ backgroundColor: s.chip, color: s.chip === '#F4A922' ? '#18110E' : '#FAF6F0' }}
               >
-                <Flame size={13} /> {s.sticker}
+                <Flame size={13} /> {lang === 'en' ? s.stickerEn : s.sticker}
               </span>
               <h1 className="font-display text-5xl sm:text-6xl xl:text-7xl font-extrabold leading-[0.98]">
-                {s.headline}
+                {lang === 'en' ? s.headlineEn : s.headline}
                 <br />
-                <span className="italic" style={{ color: s.accent === '#E6482E' ? '#E6482E' : s.accent }}>{s.italic}</span>
+                <span className="italic" style={{ color: s.accent === '#E6482E' ? '#E6482E' : s.accent }}>
+                  {lang === 'en' ? s.italicEn : s.italic}
+                </span>
               </h1>
-              <p className="text-base sm:text-lg max-w-md opacity-90">{s.blurb}</p>
+              <p className="text-base sm:text-lg max-w-md opacity-90">
+                {lang === 'en' ? s.blurbEn : s.blurb}
+              </p>
 
               <div className="flex items-end gap-3">
                 <span className="font-mono-num text-4xl font-bold">{formatPEN(p.price)}</span>
@@ -170,14 +186,14 @@ export function HeroStage() {
                   onClick={() => addToCart(p, '250g')}
                   className="inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-[#18110E] hover:bg-black text-[#FAF6F0] font-extrabold text-sm shadow-[0_5px_0_rgba(0,0,0,0.35)] active:translate-y-[3px] active:shadow-none transition-all cursor-pointer"
                 >
-                  <ShoppingBag size={16} /> Agregar al Carrito
+                  <ShoppingBag size={16} /> {tr('Agregar al Carrito', 'Add to Cart')}
                 </button>
                 <Link
                   to={`/producto/${p.slug}`}
                   className="inline-flex items-center gap-2 px-6 py-4 rounded-xl border-2 font-bold text-sm hover:bg-white/10 transition-colors"
                   style={{ borderColor: s.ink }}
                 >
-                  Ver detalle <ArrowRight size={16} />
+                  {tr('Ver detalle', 'View details')} <ArrowRight size={16} />
                 </Link>
               </div>
             </motion.div>
@@ -238,7 +254,9 @@ export function HeroStage() {
             className="absolute left-0 sm:left-6 bottom-24 z-30 bg-[#FAF6F0] text-[#18110E] rounded-2xl px-4 py-3 shadow-xl"
           >
             <div className="flex gap-0.5">{Array.from({ length: 5 }).map((_, n) => <Star key={n} size={13} className="fill-[#F4A922] text-[#F4A922]" />)}</div>
-            <p className="text-xs font-extrabold mt-1">{p.rating} · {p.reviewsCount} reseñas</p>
+            <p className="text-xs font-extrabold mt-1">
+              {p.rating} · {p.reviewsCount} {tr('reseñas', 'reviews')}
+            </p>
           </motion.div>
           <motion.div
             key={s.slug + 'sca'}
@@ -248,7 +266,7 @@ export function HeroStage() {
             className="absolute right-0 sm:right-6 bottom-32 z-30 bg-[#18110E] text-[#FAF6F0] rounded-2xl px-4 py-3 shadow-xl"
           >
             <p className="font-mono-num text-2xl font-bold leading-none" style={{ color: '#F4A922' }}>{p.scaScore}</p>
-            <p className="text-[10px] font-bold tracking-widest mt-1">PUNTOS SCA</p>
+            <p className="text-[10px] font-bold tracking-widest mt-1">{tr('PUNTOS SCA', 'SCA POINTS')}</p>
           </motion.div>
         </div>
       </div>

@@ -9,6 +9,7 @@ import {
   getDiscountedWeightPrice,
 } from '../data/kallpaData';
 import { useStore } from '../context/StoreContext';
+import { useLang } from '../context/LangContext';
 
 const badgeStyles = {
   vermilion: 'bg-[#E6482E] text-white',
@@ -19,6 +20,7 @@ const badgeStyles = {
 
 export function ProductCard({ product }: { product: KallpaProduct }) {
   const { addToCart } = useStore();
+  const { tr } = useLang();
   const fixed = product.isPack || product.isDrip || product.isCacao;
   const [weight, setWeight] = useState<WeightOption>(product.weightsAvailable[0]);
   const price = fixed ? product.price : getDiscountedWeightPrice(product.price, weight);
@@ -55,7 +57,7 @@ export function ProductCard({ product }: { product: KallpaProduct }) {
         </span>
         {product.stockLeft <= 9 && (
           <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#18110E]/85 text-[#F4A922] text-[10px] font-bold">
-            <Flame size={11} /> Quedan {product.stockLeft}
+            <Flame size={11} /> {tr(`Quedan ${product.stockLeft}`, `Only ${product.stockLeft} left`)}
           </span>
         )}
       </Link>
@@ -69,7 +71,9 @@ export function ProductCard({ product }: { product: KallpaProduct }) {
         <div className="flex items-center gap-1 text-xs">
           <Star size={13} className="fill-[#F4A922] text-[#F4A922]" />
           <span className="font-bold">{product.rating}</span>
-          <span className="text-[#7A6A60]">({product.reviewsCount} reseñas)</span>
+          <span className="text-[#7A6A60]">
+            ({product.reviewsCount} {tr('reseñas', 'reviews')})
+          </span>
         </div>
 
         {!fixed && (
@@ -103,7 +107,7 @@ export function ProductCard({ product }: { product: KallpaProduct }) {
           onClick={() => addToCart(product, weight)}
           className="w-full py-3 rounded-xl bg-[#18110E] hover:bg-[#E6482E] text-white text-sm font-extrabold transition-colors cursor-pointer"
         >
-          Agregar al Carrito
+          {tr('Agregar al Carrito', 'Add to Cart')}
         </button>
       </div>
     </motion.article>

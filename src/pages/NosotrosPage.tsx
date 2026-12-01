@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Award, Compass, Eye, Flame, Leaf, ShieldCheck } from 'lucide-react';
 import { ScrollReveal } from '../components/MotionPrimitives';
 import { CertificationsMarquee } from '../components/CertificationsMarquee';
+import { useLang } from '../context/LangContext';
 
 const PILLARS = [
   {
@@ -27,6 +28,7 @@ const PILLARS = [
 ];
 
 export default function NosotrosPage() {
+  const { tr } = useLang();
   return (
     <div>
       {/* Hero Nosotros */}
@@ -34,28 +36,30 @@ export default function NosotrosPage() {
         <div className="max-w-7xl mx-auto px-4 py-16 sm:py-24 grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 flex flex-col gap-5">
             <span className="self-start px-3.5 py-1.5 rounded-full bg-[#F4A922] text-[#18110E] text-[11px] font-extrabold tracking-widest">
-              NUESTRA HISTORIA
+              {tr('NUESTRA HISTORIA', 'OUR STORY')}
             </span>
             <h1 className="font-display text-4xl sm:text-6xl font-extrabold leading-[1.02]">
-              Del campo peruano a tu taza, <span className="italic text-[#F4A922]">sin rodeos.</span>
+              {tr('Del campo peruano a tu taza,', 'From Peruvian farms to your cup,')}{' '}
+              <span className="italic text-[#F4A922]">{tr('sin rodeos.', 'zero shortcuts.')}</span>
             </h1>
             <p className="text-base sm:text-lg text-[#D7C8B8] max-w-2xl leading-relaxed">
-              KALLPA nace en Lima con el propósito de acercar los mejores micro-lotes de café de altura y
-              cacao 100% natural del Perú a hogares, cafeterías y mercados internacionales con total
-              trazabilidad y frescura semanal.
+              {tr(
+                'KALLPA nace en Lima con el propósito de acercar los mejores micro-lotes de café de altura y cacao 100% natural del Perú a hogares, cafeterías y mercados internacionales con total trazabilidad y frescura semanal.',
+                'KALLPA was born in Lima to bring Peru’s finest high-altitude coffee micro-lots and 100% natural cacao paste to homes, cafés, and global buyers with full traceability and weekly roasting.'
+              )}
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 to="/tienda"
                 className="px-7 py-3.5 rounded-xl bg-[#E6482E] hover:bg-[#C93A22] text-white font-extrabold text-sm transition-colors"
               >
-                Explorar Catálogo
+                {tr('Explorar Catálogo', 'Explore Catalog')}
               </Link>
               <Link
                 to="/contacto"
                 className="px-7 py-3.5 rounded-xl border border-white/30 hover:bg-white/10 text-white font-bold text-sm transition-colors"
               >
-                Hablar con Nosotros
+                {tr('Hablar con Nosotros', 'Contact Us')}
               </Link>
             </div>
           </div>
@@ -78,10 +82,10 @@ export default function NosotrosPage() {
                 <Compass size={22} />
               </span>
               <span className="text-xs font-extrabold tracking-widest text-[#F4A922] uppercase">
-                Nuestra Misión
+                {tr('Nuestra Misión', 'Our Mission')}
               </span>
               <h2 className="font-display text-3xl sm:text-4xl font-extrabold leading-tight">
-                Elevar el café y cacao peruano en cada mesa
+                {tr('Elevar el café y cacao peruano en cada mesa', 'Elevate Peruvian coffee and cacao on every table')}
               </h2>
               <p className="text-sm sm:text-base text-[#E2ECE7] leading-relaxed">
                 Tostar semanalmente granos peruanos de especialidad y elaborar pasta de cacao 100%
@@ -95,10 +99,10 @@ export default function NosotrosPage() {
                 <Eye size={22} />
               </span>
               <span className="text-xs font-extrabold tracking-widest text-[#E6482E] uppercase">
-                Nuestra Visión
+                {tr('Nuestra Visión', 'Our Vision')}
               </span>
               <h2 className="font-display text-3xl sm:text-4xl font-extrabold leading-tight text-[#18110E]">
-                Ser la marca peruana referente en especialidad y exportación
+                {tr('Ser la marca peruana referente en especialidad y exportación', 'Be Peru’s benchmark brand in specialty coffee and exports')}
               </h2>
               <p className="text-sm sm:text-base text-[#5B4A40] leading-relaxed">
                 Consolidarnos al 2028 como la tostaduría urbana líder del Perú en ventas directas,

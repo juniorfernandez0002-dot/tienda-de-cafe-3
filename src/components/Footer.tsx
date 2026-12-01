@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { BrandIcon, MastercardMark, PlinBadge, YapeBadge, brandHex } from './BrandIcons';
 import { KallpaLogo } from './KallpaLogo';
+import { useLang } from '../context/LangContext';
 
 const STATS = [
   { v: '+12,400', l: 'clientes felices' },
@@ -51,6 +52,7 @@ function ColTitle({ children }: { children: React.ReactNode }) {
 }
 
 export function Footer() {
+  const { tr } = useLang();
   const [email, setEmail] = useState('');
   const [sent, setSent] = useState(false);
 
@@ -213,7 +215,7 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 py-6 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="text-xs font-bold text-[#FAF6F0] mr-1">Medios de pago:</span>
+            <span className="text-xs font-bold text-[#FAF6F0] mr-1">{tr('Medios de pago:', 'Payment methods:')}</span>
             <YapeBadge />
             <PlinBadge />
             <span className="inline-flex items-center justify-center h-9 w-[74px] rounded-md bg-white" role="img" aria-label="Visa">

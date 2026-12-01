@@ -3,6 +3,7 @@ import { RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
 import { KALLPA_PRODUCTS, formatPEN } from '../data/kallpaData';
 import { ProductCard } from '../components/ProductCard';
 import { CertificationsMarquee } from '../components/CertificationsMarquee';
+import { useLang } from '../context/LangContext';
 import { ScrollReveal } from '../components/MotionPrimitives';
 
 const CATS = [
@@ -24,6 +25,7 @@ const PRICE_PRESETS = [
 const ORIGINS = ['Todos', 'Cusco', 'Piura', 'Junín', 'Pasco'];
 
 export default function TiendaPage() {
+  const { tr } = useLang();
   const [q, setQ] = useState('');
   const [cat, setCat] = useState('all');
   const [maxPrice, setMaxPrice] = useState(140);
@@ -219,11 +221,14 @@ export default function TiendaPage() {
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
           <div>
             <span className="text-[#E6482E] text-xs font-extrabold tracking-widest uppercase">
-              CAFÉ DE ESPECIALIDAD &amp; CACAO PERUANO
+              {tr('CAFÉ DE ESPECIALIDAD & CACAO PERUANO', 'PERUVIAN SPECIALTY COFFEE & CACAO')}
             </span>
-            <h1 className="font-display text-5xl font-extrabold mt-1">Tienda</h1>
+            <h1 className="font-display text-5xl font-extrabold mt-1">{tr('Tienda', 'Shop')}</h1>
             <p className="text-[#5B4A40] mt-1">
-              Granos recién tostados, pasta de cacao 100% natural y packs con envío en 24h.
+              {tr(
+                'Granos recién tostados, pasta de cacao 100% natural y packs con envío en 24h.',
+                'Freshly roasted beans, 100% pure cacao paste, and value packs with 24h shipping.'
+              )}
             </p>
           </div>
           <p className="text-xs font-bold text-[#7A6A60] font-mono-num">

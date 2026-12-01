@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ChevronDown, Gift, Menu, ShoppingBag, Truck, X } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { SpainFlag, UsaFlag, useLang } from '../context/LangContext';
 import { KALLPA_PRODUCTS, formatPEN } from '../data/kallpaData';
 import { CountdownTimer } from './MotionPrimitives';
 import { KallpaLogo } from './KallpaLogo';
@@ -47,7 +48,15 @@ interface Wipe {
 
 export function Navbar() {
   const { totalItems, subtotal, setCartOpen, openPromoModal, applyCoupon, activeCoupon } = useStore();
+  const { lang, toggleLang, tr } = useLang();
   const location = useLocation();
+  const labelMap: Record<string, string> = {
+    '/': tr('Inicio', 'Home'),
+    '/tienda': tr('Tienda', 'Shop'),
+    '/ofertas': tr('Ofertas y Packs', 'Deals & Packs'),
+    '/nosotros': tr('Nosotros', 'About Us'),
+    '/contacto': tr('Contacto', 'Contact'),
+  };
   const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
   const [hover, setHover] = useState<string | null>(null);
@@ -144,7 +153,7 @@ export function Navbar() {
                 <motion.span animate={{ x: [0, 4, 0] }} transition={{ duration: 1.6, repeat: Infinity }}>
                   <Truck size={14} className="text-[#F4A922]" />
                 </motion.span>
-                Envío GRATIS desde S/ 99
+                {tr('Envío GRATIS desde S/ 99', 'FREE Shipping from S/ 99')}
               </span>
               <span className="sm:hidden inline-flex items-center gap-1.5">
                 <motion.span
@@ -155,8 +164,8 @@ export function Navbar() {
                   <Truck size={14} className="text-[#F4A922]" />
                 </motion.span>
                 <span className="flex flex-col leading-[1.1]">
-                  <b className="text-[10.5px] tracking-wide font-extrabold">ENVÍO GRATIS</b>
-                  <span className="text-[10px] text-[#F4A922] font-bold">desde S/ 99</span>
+                  <b className="text-[10.5px] tracking-wide font-extrabold">{tr('ENVÍO GRATIS', 'FREE SHIPPING')}</b>
+                  <span className="text-[10px] text-[#F4A922] font-bold">{tr('desde S/ 99', 'from S/ 99')}</span>
                 </span>
               </span>
             </div>
@@ -166,7 +175,7 @@ export function Navbar() {
             {/* derecha: escritorio */}
             <div className="hidden sm:flex items-center gap-4 min-w-0">
               <span className="hidden lg:inline-flex items-center gap-2 whitespace-nowrap">
-                <span className="text-[#F4A922] font-bold uppercase tracking-wide">Flash termina en</span>
+                <span className="text-[#F4A922] font-bold uppercase tracking-wide">{tr('Flash termina en', 'Flash ends in')}</span>
                 <CountdownTimer compact />
               </span>
               <button
@@ -279,7 +288,7 @@ export function Navbar() {
                               transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                             />
                           )}
-                          {l.label}
+                          {labelMap[l.to] || l.label}
                           {l.menu && (
                             <ChevronDown
                               size={14}
@@ -297,11 +306,20 @@ export function Navbar() {
             <div className="w-[130px] sm:w-[290px] shrink-0" />
 
             <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={toggleLang}
+                title={lang === 'es' ? 'Switch to English (US)' : 'Cambiar a Español (ES)'}
+                className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-full border border-[#D7C8B8] hover:border-[#18110E] bg-white text-[#18110E] text-xs font-extrabold cursor-pointer transition-colors"
+              >
+                {lang === 'es' ? <SpainFlag width={18} height={12} /> : <UsaFlag width={18} height={12} />}
+                <span className="font-mono-num uppercase">{lang}</span>
+              </button>
               <Link
                 to="/login"
                 className="hidden md:inline-flex items-center px-3 py-2 rounded-full border border-[#D7C8B8] hover:border-[#18110E] text-[#18110E] text-xs font-extrabold transition-colors whitespace-nowrap"
               >
-                Iniciar Sesión
+                {tr('Iniciar Sesión', 'Sign In')}
               </Link>
               <button
                 type="button"
@@ -485,7 +503,7 @@ export function Navbar() {
                 to="/login"
                 className="mt-2 py-3 rounded-2xl border border-white/25 text-center font-extrabold text-sm"
               >
-                Iniciar Sesión
+                {tr('Iniciar Sesión', 'Sign In')}
               </Link>
               <button type="button" onClick={() => { setMobile(false); openPromoModal(); }} className="mt-1 py-3 rounded-2xl bg-[#E6482E] font-extrabold text-sm cursor-pointer">
                 Obtener 20% OFF

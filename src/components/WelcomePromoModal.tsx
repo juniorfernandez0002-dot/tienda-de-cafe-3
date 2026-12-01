@@ -2,10 +2,12 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { X, Zap } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { useLang } from '../context/LangContext';
 import { CountdownTimer } from './MotionPrimitives';
 
 export function WelcomePromoModal() {
   const { isPromoModalOpen, closePromoModal, applyCoupon } = useStore();
+  const { tr } = useLang();
   const navigate = useNavigate();
 
   const accept = () => {
@@ -61,14 +63,18 @@ export function WelcomePromoModal() {
 
             <div className="p-7 sm:p-9 flex flex-col justify-center gap-4">
               <span className="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-[#1B4D3E] text-[#FAF6F0] text-[11px] font-bold tracking-wide">
-                <Zap size={12} /> BIENVENIDA EXCLUSIVA
+                <Zap size={12} /> {tr('BIENVENIDA EXCLUSIVA', 'WELCOME OFFER')}
               </span>
               <h2 className="font-display text-3xl sm:text-4xl font-extrabold leading-[1.05]">
-                20% OFF <span className="italic text-[#E6482E]">+ Envío Gratis</span> en tu primer café
+                {tr('20% OFF', '20% OFF')}{' '}
+                <span className="italic text-[#E6482E]">{tr('+ Envío Gratis', '+ Free Shipping')}</span>{' '}
+                {tr('en tu primer café', 'on your first order')}
               </h2>
               <p className="text-sm text-[#5B4A40]">
-                Café peruano de especialidad tostado esta semana en Lima. Activa tu cupón y
-                recíbelo en 24h.
+                {tr(
+                  'Café peruano de especialidad tostado esta semana en Lima. Activa tu cupón y recíbelo en 24h.',
+                  'Peruvian specialty coffee roasted this week in Lima. Activate your coupon for 24h delivery.'
+                )}
               </p>
               <div className="flex items-center justify-between rounded-xl border-2 border-dashed border-[#E6482E] bg-white px-4 py-3">
                 <span className="font-mono-num font-bold text-lg tracking-widest text-[#E6482E]">
@@ -81,14 +87,14 @@ export function WelcomePromoModal() {
                 onClick={accept}
                 className="w-full py-3.5 rounded-xl bg-[#E6482E] hover:bg-[#C93A22] text-white font-extrabold text-sm shadow-[0_5px_0_#9E2E1A] active:translate-y-[3px] active:shadow-[0_2px_0_#9E2E1A] transition-all cursor-pointer"
               >
-                Aplicar Cupón y Comprar Ahora
+                {tr('Aplicar Cupón y Comprar Ahora', 'Apply Coupon & Shop Now')}
               </button>
               <button
                 type="button"
                 onClick={closePromoModal}
                 className="text-xs text-[#7A6A60] hover:text-[#18110E] underline cursor-pointer"
               >
-                No gracias, prefiero pagar precio completo
+                {tr('No gracias, prefiero pagar precio completo', 'No thanks, I prefer full price')}
               </button>
             </div>
           </motion.div>

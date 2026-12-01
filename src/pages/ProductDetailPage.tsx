@@ -5,6 +5,7 @@ import {
   GrindOption, KALLPA_PRODUCTS, WeightOption, formatPEN, getDiscountedWeightPrice,
 } from '../data/kallpaData';
 import { useStore } from '../context/StoreContext';
+import { useLang } from '../context/LangContext';
 import { ProductCard } from '../components/ProductCard';
 import { BrandIcon } from '../components/BrandIcons';
 
@@ -14,6 +15,7 @@ export default function ProductDetailPage() {
   const { slug } = useParams();
   const product = KALLPA_PRODUCTS.find((p) => p.slug === slug);
   const { addToCart } = useStore();
+  const { tr } = useLang();
   const [weight, setWeight] = useState<WeightOption>(product?.weightsAvailable[0] ?? '250g');
   const [grind, setGrind] = useState<GrindOption>('Grano Entero');
   const [qty, setQty] = useState(1);
@@ -87,11 +89,11 @@ export default function ProductDetailPage() {
             </div>
             <button type="button" onClick={() => addToCart(product, weight, grind, qty)}
               className="flex-1 py-4 rounded-xl bg-[#E6482E] hover:bg-[#C93A22] text-white font-extrabold text-sm shadow-[0_4px_0_#9E2E1A] cursor-pointer">
-              Agregar al Carrito
+              {tr('Agregar al Carrito', 'Add to Cart')}
             </button>
           </div>
           <button type="button" onClick={whatsapp} className="py-3.5 rounded-xl bg-[#25D366] hover:bg-[#1DA851] text-white font-extrabold text-sm inline-flex items-center justify-center gap-2 cursor-pointer transition-colors">
-            <BrandIcon name="WhatsApp" size={18} color="#FFFFFF" /> Pedir por WhatsApp
+            <BrandIcon name="WhatsApp" size={18} color="#FFFFFF" /> {tr('Pedir por WhatsApp', 'Order via WhatsApp')}
           </button>
 
           <div className="bg-white rounded-2xl border border-[#E9E0D5] p-5 flex flex-col gap-3">

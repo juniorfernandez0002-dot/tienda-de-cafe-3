@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Check, Flame, Leaf, PackageCheck, Plus, Star, Timer } from 'lucide-react';
 import { KALLPA_PRODUCTS, KALLPA_REVIEWS, KallpaProduct, formatPEN } from '../data/kallpaData';
 import { useStore } from '../context/StoreContext';
+import { useLang } from '../context/LangContext';
 import { HeroStage } from '../components/HeroStage';
 import { ProductCard } from '../components/ProductCard';
 import { CertificationsMarquee } from '../components/CertificationsMarquee';
@@ -84,8 +85,16 @@ function PackBuilder() {
 }
 
 export default function HomePage() {
+  const { tr } = useLang();
   const [tab, setTab] = useState('all');
   const [freq, setFreq] = useState<'quincenal' | 'mensual'>('mensual');
+  const tabLabels: Record<string, string> = {
+    all: tr('Todo', 'All'),
+    best: tr('Más Vendidos', 'Best Sellers'),
+    cacao: tr('Cacao y Chocolates', 'Cacao & Chocolates'),
+    pack: tr('Packs Ahorro', 'Value Packs'),
+    drip: tr('Drip & Oficina', 'Drip & Office'),
+  };
   const list = KALLPA_PRODUCTS.filter((p) =>
     tab === 'all'
       ? true
@@ -107,16 +116,16 @@ export default function HomePage() {
         <ScrollReveal>
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div>
-              <span className="text-[#E6482E] text-xs font-extrabold tracking-widest">OFERTAS FLASH</span>
-              <h2 className="font-display text-4xl sm:text-5xl font-extrabold leading-tight">Los favoritos de Lima</h2>
+              <span className="text-[#E6482E] text-xs font-extrabold tracking-widest">{tr('OFERTAS FLASH', 'FLASH DEALS')}</span>
+              <h2 className="font-display text-4xl sm:text-5xl font-extrabold leading-tight">{tr('Los favoritos de Lima', "Lima's Favorites")}</h2>
             </div>
-            <div className="inline-flex items-center gap-2 text-sm font-bold"><Timer size={16} className="text-[#E6482E]" /> Termina en <CountdownTimer /></div>
+            <div className="inline-flex items-center gap-2 text-sm font-bold"><Timer size={16} className="text-[#E6482E]" /> {tr('Termina en', 'Ends in')} <CountdownTimer /></div>
           </div>
           <div className="flex flex-wrap gap-2 mb-8">
             {TABS.map((t) => (
               <button key={t.id} type="button" onClick={() => setTab(t.id)}
                 className={`px-5 py-2 rounded-full text-sm font-bold border cursor-pointer transition-colors ${tab === t.id ? 'bg-[#18110E] text-white border-[#18110E]' : 'border-[#D7C8B8] hover:border-[#18110E]'}`}>
-                {t.label}
+                {tabLabels[t.id] || t.label}
               </button>
             ))}
           </div>

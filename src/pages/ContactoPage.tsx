@@ -2,8 +2,10 @@ import { useState } from 'react';
 import { CheckCircle2, Clock, Mail, MapPin, Send } from 'lucide-react';
 import { ScrollReveal } from '../components/MotionPrimitives';
 import { BrandIcon } from '../components/BrandIcons';
+import { useLang } from '../context/LangContext';
 
 export default function ContactoPage() {
+  const { tr } = useLang();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -27,10 +29,12 @@ export default function ContactoPage() {
         <span className="text-[#E6482E] text-xs font-extrabold tracking-widest uppercase">
           ATENCIÓN DIRECTA &amp; VENTAS CORPORATIVAS
         </span>
-        <h1 className="font-display text-4xl sm:text-5xl font-extrabold mt-1 mb-3">Contacto</h1>
+        <h1 className="font-display text-4xl sm:text-5xl font-extrabold mt-1 mb-3">{tr('Contacto', 'Contact Us')}</h1>
         <p className="text-[#5B4A40] max-w-2xl mb-10">
-          ¿Tienes dudas sobre tu pedido, buscas café y pasta de cacao al por mayor para tu cafetería u
-          hotel, o quieres cotizar exportación? Escríbenos.
+          {tr(
+            '¿Tienes dudas sobre tu pedido, buscas café y pasta de cacao al por mayor para tu cafetería u hotel, o quieres cotizar exportación? Escríbenos.',
+            'Questions about your order, wholesale coffee & cacao paste for your café or hotel, or international export quotes? Write to us.'
+          )}
         </p>
       </ScrollReveal>
 

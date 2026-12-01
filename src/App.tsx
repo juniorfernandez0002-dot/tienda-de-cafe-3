@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { StoreProvider } from './context/StoreContext';
+import { LangProvider } from './context/LangContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { CartDrawer } from './components/CartDrawer';
@@ -84,9 +85,11 @@ function AppShell() {
 export default function App() {
   return (
     <BrowserRouter>
-      <StoreProvider>
-        <AppShell />
-      </StoreProvider>
+      <LangProvider>
+        <StoreProvider>
+          <AppShell />
+        </StoreProvider>
+      </LangProvider>
     </BrowserRouter>
   );
 }

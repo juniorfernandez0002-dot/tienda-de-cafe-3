@@ -1,11 +1,13 @@
 import { Scissors } from 'lucide-react';
 import { KALLPA_COUPONS, KALLPA_PRODUCTS } from '../data/kallpaData';
 import { useStore } from '../context/StoreContext';
+import { useLang } from '../context/LangContext';
 import { ProductCard } from '../components/ProductCard';
 import { CountdownTimer, ScrollReveal } from '../components/MotionPrimitives';
 
 export default function OfertasPage() {
   const { applyCoupon, activeCoupon } = useStore();
+  const { tr } = useLang();
   const deals = [...KALLPA_PRODUCTS].sort((a, b) => b.discountPct - a.discountPct);
 
   return (
@@ -13,16 +15,16 @@ export default function OfertasPage() {
       <section className="bg-[#E6482E] text-white">
         <div className="max-w-7xl mx-auto px-4 py-14 flex flex-wrap items-center justify-between gap-6">
           <div>
-            <span className="text-xs font-extrabold tracking-widest text-[#F4A922]">OFERTAS FLASH</span>
-            <h1 className="font-display text-5xl sm:text-6xl font-extrabold leading-none">Hasta 29% OFF</h1>
+            <span className="text-xs font-extrabold tracking-widest text-[#F4A922]">{tr('OFERTAS FLASH', 'FLASH DEALS')}</span>
+            <h1 className="font-display text-5xl sm:text-6xl font-extrabold leading-none">{tr('Hasta 29% OFF', 'Up to 29% OFF')}</h1>
           </div>
-          <div className="flex flex-col items-start gap-2 text-sm font-bold">Termina en <CountdownTimer /></div>
+          <div className="flex flex-col items-start gap-2 text-sm font-bold">{tr('Termina en', 'Ends in')} <CountdownTimer /></div>
         </div>
       </section>
 
       <div className="max-w-7xl mx-auto px-4 py-14">
         <ScrollReveal>
-          <h2 className="font-display text-3xl font-extrabold mb-5">Tu billetera de cupones</h2>
+          <h2 className="font-display text-3xl font-extrabold mb-5">{tr('Tu billetera de cupones', 'Your Coupon Wallet')}</h2>
         </ScrollReveal>
         <div className="grid md:grid-cols-3 gap-4 mb-16">
           {Object.values(KALLPA_COUPONS).map((c, i) => (
