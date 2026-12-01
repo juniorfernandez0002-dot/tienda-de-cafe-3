@@ -140,7 +140,7 @@ export default function HomePage() {
 
       <PackBuilder />
 
-      <ParallaxSection imageSrc="/images/kallpa/banner-barista-flash.jpg" imageAlt="Barista KALLPA" className="my-4">
+      <ParallaxSection imageSrc="/images/kallpa/banner-barista-flash.webp" imageAlt="Barista KALLPA" className="my-4">
         <div className="bg-gradient-to-r from-[#18110E]/85 to-transparent">
           <div className="max-w-7xl mx-auto px-4 py-24 text-[#FAF6F0] flex flex-col gap-4 max-w-2xl">
             <span className="self-start px-3 py-1 rounded-full bg-[#E6482E] text-[11px] font-extrabold">SOLO HOY</span>

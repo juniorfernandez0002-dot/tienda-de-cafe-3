@@ -57,7 +57,15 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>(() => {
     try {
       const saved = localStorage.getItem('kallpa_cart_v1');
-      return saved ? JSON.parse(saved) : [];
+      if (!saved) return [];
+      const parsed: CartItem[] = JSON.parse(saved);
+      return parsed.map((item) => ({
+        ...item,
+        product: {
+          ...item.product,
+          image: item.product.image.replace(/\.(?:jpg|png)(?:\?v=\d+)?$/i, '.webp'),
+        },
+      }));
     } catch {
       return [];
     }

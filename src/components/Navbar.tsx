@@ -19,9 +19,9 @@ const links: { to: string; label: string; menu?: MenuId }[] = [
 ];
 
 const CUTS: Record<string, string> = {
-  'fuego-espresso': '/images/kallpa/cut-fuego-espresso.png',
-  'selva-alta-chanchamayo': '/images/kallpa/cut-selva-alta.png',
-  'valle-sagrado-cusco': '/images/kallpa/cut-valle-sagrado.png',
+  'fuego-espresso': '/images/kallpa/cut-fuego-espresso.webp',
+  'selva-alta-chanchamayo': '/images/kallpa/cut-selva-alta.webp',
+  'valle-sagrado-cusco': '/images/kallpa/cut-valle-sagrado.webp',
 };
 
 const BANNER_DESKTOP = 36;
@@ -402,7 +402,7 @@ export function Navbar() {
                       className="group block rounded-2xl p-3 bg-white border border-[#E9E0D5] hover:border-[#E6482E] focus-visible:border-[#E6482E] transition-colors"
                     >
                       <div className="h-32 flex items-end justify-center">
-                        <img src={CUTS[p.slug]} alt="" className="h-full w-auto object-contain group-hover:-translate-y-1.5 group-hover:scale-105 transition-transform duration-300" />
+                        <img src={CUTS[p.slug]} alt="" loading="lazy" decoding="async" className="h-full w-auto object-contain group-hover:-translate-y-1.5 group-hover:scale-105 transition-transform duration-300" />
                       </div>
                       <p className="font-display font-bold text-sm mt-2 text-[#18110E]">{localizeProduct(p, lang).name.replace('Kallpa ', '')}</p>
                       <p className="font-mono-num text-xs text-[#E6482E] font-bold">{formatPrice(p.price)}</p>
@@ -473,7 +473,7 @@ export function Navbar() {
                           -{p.discountPct}%
                         </span>
                         <div className="aspect-[4/5] overflow-hidden bg-[#F1E8DA]">
-                          <img src={p.image} alt="" className="w-full h-full object-cover group-hover:scale-[1.07] transition-transform duration-500" />
+                          <img src={p.image} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-[1.07] transition-transform duration-500" />
                         </div>
                         <div className="p-2.5">
                           <p className="font-display font-bold text-[13px] leading-tight text-[#18110E] line-clamp-2">{localizeProduct(p, lang).name}</p>

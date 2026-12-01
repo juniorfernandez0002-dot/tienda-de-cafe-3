@@ -89,6 +89,8 @@ export function ParallaxSection({
         style={{ y }}
         src={imageSrc}
         alt={imageAlt}
+        loading="lazy"
+        decoding="async"
         className="absolute inset-0 w-full h-[120%] -top-[10%] object-cover pointer-events-none select-none"
       />
       <div className="relative z-10">{children}</div>

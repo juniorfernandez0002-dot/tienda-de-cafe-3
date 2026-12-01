@@ -42,6 +42,10 @@ export function ProductCard({ product }: { product: KallpaProduct }) {
         <img
           src={product.image}
           alt={product.name}
+          loading="lazy"
+          decoding="async"
+          width={640}
+          height={800}
           className="w-full h-full object-cover group-hover:scale-[1.06] transition-transform duration-700"
         />
         {lp.badge && (

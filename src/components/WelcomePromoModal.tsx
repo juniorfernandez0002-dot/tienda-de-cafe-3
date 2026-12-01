@@ -47,8 +47,10 @@ export function WelcomePromoModal() {
 
             <div className="relative min-h-[240px] md:min-h-[460px] bg-[#E6482E]">
               <img
-                src="/images/kallpa/modal-welcome-pack.jpg"
+                src="/images/kallpa/modal-welcome-pack.webp"
                 alt="Pack de bienvenida KALLPA"
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 w-full h-full object-cover"
               />
               <motion.div

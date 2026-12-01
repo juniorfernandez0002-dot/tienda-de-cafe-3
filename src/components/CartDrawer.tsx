@@ -73,7 +73,7 @@ export function CartDrawer() {
                 const lp = localizeProduct(i.product, lang);
                 return (
                   <div key={i.key} className="flex gap-3 bg-white rounded-2xl border border-[#E9E0D5] p-3">
-                    <img src={i.product.image} alt={lp.name} className="w-16 h-20 rounded-xl object-cover" />
+                    <img src={i.product.image} alt={lp.name} loading="lazy" decoding="async" className="w-16 h-20 rounded-xl object-cover" />
                     <div className="flex-1 min-w-0">
                       <p className="font-display font-bold text-sm leading-tight">{lp.name}</p>
                       <p className="text-[11px] text-[#7A6A60]">{i.weight} · {i.grind}</p>
@@ -95,7 +95,7 @@ export function CartDrawer() {
 
               {items.length > 0 && !hasUpsell && (
                 <div className="rounded-2xl border-2 border-dashed border-[#F4A922] bg-[#FFF8E8] p-3 flex items-center gap-3">
-                  <img src={upsell.image} alt={upsellLoc.name} className="w-14 h-16 rounded-xl object-cover" />
+                  <img src={upsell.image} alt={upsellLoc.name} loading="lazy" decoding="async" className="w-14 h-16 rounded-xl object-cover" />
                   <div className="flex-1">
                     <p className="text-[10px] font-extrabold text-[#B77900] tracking-wide">{tr('AGREGA CON 1 CLIC', '1-CLICK ADD-ON')}</p>
                     <p className="text-sm font-bold leading-tight">{upsellLoc.name}</p>

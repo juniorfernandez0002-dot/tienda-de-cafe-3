@@ -5,14 +5,14 @@ import { formatPEN } from '../../data/kallpaData';
 import { BrandIcon } from '../BrandIcons';
 
 const PRESET_IMAGES = [
-  { label: 'Fuego', url: '/images/kallpa/prod-fuego-espresso.jpg' },
-  { label: 'Selva', url: '/images/kallpa/prod-selva-alta.jpg' },
-  { label: 'Cusco', url: '/images/kallpa/prod-valle-sagrado.jpg' },
-  { label: 'Mega Pack', url: '/images/kallpa/prod-mega-pack.jpg?v=2' },
-  { label: 'Drip', url: '/images/kallpa/prod-drip-box.jpg?v=2' },
-  { label: 'Cacao 100%', url: '/images/kallpa/prod-pasta-cacao-100.jpg' },
-  { label: 'Bitter 75%', url: '/images/kallpa/prod-choco-bitter-75.jpg' },
-  { label: 'Nibs Maras', url: '/images/kallpa/prod-choco-nibs-maras.jpg' },
+  { label: 'Fuego', url: '/images/kallpa/prod-fuego-espresso.webp' },
+  { label: 'Selva', url: '/images/kallpa/prod-selva-alta.webp' },
+  { label: 'Cusco', url: '/images/kallpa/prod-valle-sagrado.webp' },
+  { label: 'Mega Pack', url: '/images/kallpa/prod-mega-pack.webp' },
+  { label: 'Drip', url: '/images/kallpa/prod-drip-box.webp' },
+  { label: 'Cacao 100%', url: '/images/kallpa/prod-pasta-cacao-100.webp' },
+  { label: 'Bitter 75%', url: '/images/kallpa/prod-choco-bitter-75.webp' },
+  { label: 'Nibs Maras', url: '/images/kallpa/prod-choco-nibs-maras.webp' },
 ];
 
 interface Props {
@@ -48,7 +48,7 @@ export function ProductEditorModal({
       price: 39,
       compareAtPrice: 49,
       roastBatch: 'LOTE-2412-N',
-      image: '/images/kallpa/prod-selva-alta.jpg',
+      image: '/images/kallpa/prod-selva-alta.webp',
       badge: 'NUEVO',
       scaLabel: '87.5 SCA',
       tastingNotes: 'Chocolate · Panela · Frutos Rojos',

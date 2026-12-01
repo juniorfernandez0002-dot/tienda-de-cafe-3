@@ -65,7 +65,7 @@ export default function NosotrosPage() {
           </div>
           <div className="lg:col-span-5 rounded-3xl overflow-hidden border border-white/10 aspect-[4/3]">
             <img
-              src="/images/kallpa/hero-promo-fuego.jpg"
+              src="/images/kallpa/hero-promo-fuego.webp"
               alt="Tostaduría KALLPA CAFÉ"
               className="w-full h-full object-cover"
             />

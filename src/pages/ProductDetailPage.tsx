@@ -70,7 +70,7 @@ export default function ProductDetailPage() {
     <div className="max-w-7xl mx-auto px-4 py-12">
       <div className="grid lg:grid-cols-2 gap-12">
         <div className="rounded-3xl overflow-hidden bg-[#F1E8DA] aspect-[4/5] border border-[#E9E0D5]">
-          <img src={product.image} alt={lp.name} className="w-full h-full object-cover" />
+          <img src={product.image} alt={lp.name} loading="eager" decoding="async" fetchPriority="high" className="w-full h-full object-cover" />
         </div>
         <div className="flex flex-col gap-5">
           {lp.badge && (

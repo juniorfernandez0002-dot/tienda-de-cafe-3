@@ -82,7 +82,7 @@ export const KALLPA_PRODUCTS: KallpaProduct[] = [
     rating: 4.9,
     reviewsCount: 318,
     stockLeft: 9,
-    image: '/images/kallpa/prod-fuego-espresso.jpg',
+    image: '/images/kallpa/prod-fuego-espresso.webp',
     tastingNotes: ['Chocolate 70%', 'Toffee', 'Avellana Tostada'],
     shortDescription:
       'Crema espesa y dulce diseñada para espresso, moka italiana y lattes con carácter.',
@@ -118,7 +118,7 @@ export const KALLPA_PRODUCTS: KallpaProduct[] = [
     rating: 4.9,
     reviewsCount: 412,
     stockLeft: 14,
-    image: '/images/kallpa/prod-selva-alta.jpg',
+    image: '/images/kallpa/prod-selva-alta.webp',
     tastingNotes: ['Mandarina', 'Panela', 'Cacao Puro'],
     shortDescription:
       'El favorito de toda la casa: redondo, dulce y versátil para cualquier cafetera.',
@@ -154,7 +154,7 @@ export const KALLPA_PRODUCTS: KallpaProduct[] = [
     rating: 5.0,
     reviewsCount: 164,
     stockLeft: 5,
-    image: '/images/kallpa/prod-valle-sagrado.jpg',
+    image: '/images/kallpa/prod-valle-sagrado.webp',
     tastingNotes: ['Durazno', 'Flor de Jazmín', 'Miel Floral'],
     shortDescription:
       'Micro-lote cusqueño de competencia con aroma floral explosivo y dulzor sedoso.',
@@ -190,7 +190,7 @@ export const KALLPA_PRODUCTS: KallpaProduct[] = [
     rating: 5.0,
     reviewsCount: 529,
     stockLeft: 7,
-    image: '/images/kallpa/prod-mega-pack.jpg?v=2',
+    image: '/images/kallpa/prod-mega-pack.webp',
     tastingNotes: ['Chocolate 70%', 'Mandarina', 'Durazno & Miel'],
     shortDescription:
       'Llévate nuestros 3 orígenes estrella de 250g con envío gratis incluido.',
@@ -227,7 +227,7 @@ export const KALLPA_PRODUCTS: KallpaProduct[] = [
     rating: 4.8,
     reviewsCount: 204,
     stockLeft: 18,
-    image: '/images/kallpa/prod-drip-box.jpg?v=2',
+    image: '/images/kallpa/prod-drip-box.webp',
     tastingNotes: ['Caramelo', 'Naranja Dulce', 'Cacao'],
     shortDescription:
       '10 filtros individuales listos para colgar en tu taza en la oficina o de viaje.',
@@ -264,7 +264,7 @@ export const KALLPA_PRODUCTS: KallpaProduct[] = [
     rating: 4.9,
     reviewsCount: 193,
     stockLeft: 6,
-    image: '/images/kallpa/prod-pack-barista.jpg?v=2',
+    image: '/images/kallpa/prod-pack-barista.webp',
     tastingNotes: ['Chocolate', 'Panela', 'Nuez'],
     shortDescription:
       '1 kg completo en 2 bolsas de 500g con válvula sellada para máxima frescura.',
@@ -302,7 +302,7 @@ export const KALLPA_PRODUCTS: KallpaProduct[] = [
     rating: 4.9,
     reviewsCount: 248,
     stockLeft: 8,
-    image: '/images/kallpa/prod-pasta-cacao-100.jpg',
+    image: '/images/kallpa/prod-pasta-cacao-100.webp',
     tastingNotes: ['Cacao Puro', 'Frutos Secos', 'Manteca Natural'],
     shortDescription:
       'Pasta pura de cacao cusqueño 100% natural, sin azúcar ni aditivos, en barra de 200g.',
@@ -340,7 +340,7 @@ export const KALLPA_PRODUCTS: KallpaProduct[] = [
     rating: 4.9,
     reviewsCount: 186,
     stockLeft: 12,
-    image: '/images/kallpa/prod-choco-bitter-75.jpg',
+    image: '/images/kallpa/prod-choco-bitter-75.webp',
     tastingNotes: ['Cacao Blanco', 'Frutos Rojos', 'Miel de Caña'],
     shortDescription:
       'Barra artesanal 75% cacao blanco de Piura endulzada suavemente con panela orgánica.',
@@ -378,7 +378,7 @@ export const KALLPA_PRODUCTS: KallpaProduct[] = [
     rating: 5.0,
     reviewsCount: 142,
     stockLeft: 6,
-    image: '/images/kallpa/prod-choco-nibs-maras.jpg',
+    image: '/images/kallpa/prod-choco-nibs-maras.webp',
     tastingNotes: ['Nibs de Café', 'Sal de Maras', 'Caramelo'],
     shortDescription:
       'Chocolate bitter 70% con nibs crujientes de nuestro café Fuego y cristales de sal de Maras.',
@@ -416,7 +416,7 @@ export const KALLPA_PRODUCTS: KallpaProduct[] = [
     rating: 5.0,
     reviewsCount: 215,
     stockLeft: 9,
-    image: '/images/kallpa/prod-pack-cafe-cacao.jpg',
+    image: '/images/kallpa/prod-pack-cafe-cacao.webp',
     tastingNotes: ['Mandarina', 'Cacao Puro 100%', 'Panela'],
     shortDescription:
       'Combina nuestro café más vendido con una barra de pasta de cacao 100% natural.',
@@ -464,7 +464,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     ctaLink: '/ofertas',
     secondaryText: 'Ver Fuego Espresso',
     secondaryLink: '/producto/fuego-espresso',
-    image: '/images/kallpa/hero-promo-fuego.jpg',
+    image: '/images/kallpa/hero-promo-fuego.webp',
     productSlug: 'fuego-espresso',
     stockNotice: 'Quedan 9 bolsas del lote tostado el lunes',
   },
@@ -480,7 +480,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     ctaLink: '/producto/mega-pack-degustacion-3x',
     secondaryText: 'Armar mi propio Pack',
     secondaryLink: '#pack-builder',
-    image: '/images/kallpa/banner-barista-flash.jpg',
+    image: '/images/kallpa/banner-barista-flash.webp',
     productSlug: 'mega-pack-degustacion-3x',
     stockNotice: '+529 clientes ya compraron este pack este mes',
   },
@@ -496,7 +496,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     ctaLink: '/producto/valle-sagrado-cusco',
     secondaryText: 'Explorar Catálogo',
     secondaryLink: '/tienda',
-    image: '/images/kallpa/modal-welcome-pack.jpg',
+    image: '/images/kallpa/modal-welcome-pack.webp',
     productSlug: 'valle-sagrado-cusco',
     stockNotice: 'Últimas 5 unidades en stock',
   },

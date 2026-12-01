@@ -29,7 +29,7 @@ interface Stage {
 const STAGES: Stage[] = [
   {
     slug: 'fuego-espresso', word: 'FUEGO', bg: '#E6482E', ink: '#FAF6F0', accent: '#F4A922',
-    chip: '#18110E', cut: '/images/kallpa/cut-fuego-espresso.png',
+    chip: '#18110E', cut: '/images/kallpa/cut-fuego-espresso.webp',
     headline: 'Despierta con', headlineEn: 'Wake up to',
     italic: 'crema de verdad.', italicEn: 'real golden crema.',
     blurb: 'Espresso intenso con notas a chocolate y toffee. Tostado esta semana en Lima.',
@@ -38,7 +38,7 @@ const STAGES: Stage[] = [
   },
   {
     slug: 'selva-alta-chanchamayo', word: 'SELVA', bg: '#1B4D3E', ink: '#FAF6F0', accent: '#F4A922',
-    chip: '#F4A922', cut: '/images/kallpa/cut-selva-alta.png',
+    chip: '#F4A922', cut: '/images/kallpa/cut-selva-alta.webp',
     headline: 'El favorito que', headlineEn: 'The crowd favorite',
     italic: 'todos repiten.', italicEn: 'everyone reorders.',
     blurb: 'Mandarina, panela y cacao de Chanchamayo. Dulce, redondo y fácil de amar.',
@@ -47,7 +47,7 @@ const STAGES: Stage[] = [
   },
   {
     slug: 'valle-sagrado-cusco', word: 'CUSCO', bg: '#F4A922', ink: '#18110E', accent: '#E6482E',
-    chip: '#18110E', cut: '/images/kallpa/cut-valle-sagrado.png',
+    chip: '#18110E', cut: '/images/kallpa/cut-valle-sagrado.webp',
     headline: 'Micro-lote de', headlineEn: 'Rare micro-lot',
     italic: '89.5 puntos.', italicEn: '89.5 SCA pts.',
     blurb: 'Durazno, jazmín y miel de Quillabamba. Solo quedan unas pocas bolsas.',
@@ -64,6 +64,13 @@ export function HeroStage() {
   const [idx, setIdx] = useState(0);
   const [prev, setPrev] = useState(0);
   const ref = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    ['/images/kallpa/cut-selva-alta.webp', '/images/kallpa/cut-valle-sagrado.webp'].forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
+  }, []);
 
   useEffect(() => {
     const t = window.setTimeout(() => {
@@ -148,7 +155,7 @@ export function HeroStage() {
       <div className="relative max-w-7xl mx-auto px-4 pt-14 pb-16 grid lg:grid-cols-12 gap-6 items-center min-h-[680px] lg:min-h-[720px]">
         {/* copy */}
         <div className="lg:col-span-5 relative z-20" style={{ color: s.ink }}>
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={s.slug}
               initial={{ opacity: 0, x: -50 }}
@@ -224,7 +231,7 @@ export function HeroStage() {
             transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
           />
 
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={s.slug + 'bag'}
               initial={{ y: -420, rotate: -18, opacity: 0, scale: 0.8 }}
@@ -237,6 +244,11 @@ export function HeroStage() {
               <motion.img
                 src={s.cut}
                 alt={p.name}
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+                width={420}
+                height={680}
                 animate={{ y: [0, -16, 0], rotate: [-1.5, 1.5, -1.5] }}
                 transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
                 className="h-[400px] sm:h-[500px] lg:h-[580px] w-auto drop-shadow-[0_35px_35px_rgba(0,0,0,0.45)]"

@@ -1,7 +1,7 @@
 import { useLang } from '../context/LangContext';
 
 const CERTS = [
-  { src: '/certifications/logo-organico-inter.png', alt: 'Certificación Orgánica Internacional' },
+  { src: '/certifications/logo-organico-inter.webp', alt: 'Certificación Orgánica Internacional' },
   { src: '/certifications/logo-organico-nacional.svg', alt: 'Certificación Orgánica Nacional' },
   { src: '/certifications/logo-wfto.svg', alt: 'World Fair Trade Organization (WFTO)' },
   { src: '/certifications/logotipo-eko-palomar.svg', alt: 'Cooperativa Eko-Palomar' },
