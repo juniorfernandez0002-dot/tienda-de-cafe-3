@@ -29,8 +29,8 @@ interface Stage {
 
 const STAGES: Stage[] = [
   {
-    slug: 'fuego-espresso', word: 'FUEGO', bg: '#E6482E', bgImage: '/images/chamayo/fondofuego.jpg', ink: '#FAF6F0', accent: '#F4A922',
-    chip: '#18110E', cut: '/images/chamayo/cut-fuego.png',
+    slug: 'fuego-espresso', word: 'FUEGO', bg: '#E6482E', bgImage: '/images/chamayo/fondofuego.webp', ink: '#FAF6F0', accent: '#F4A922',
+    chip: '#18110E', cut: '/images/chamayo/cut-fuego.webp',
     headline: 'Despierta con', headlineEn: 'Wake up to',
     italic: 'un café diferente.', italicEn: 'a different coffee.',
     blurb: 'Café Honey Amarillo de Chanchamayo. Una variedad especial para disfrutar en cada preparación.',
@@ -38,8 +38,8 @@ const STAGES: Stage[] = [
     sticker: 'PARA PASAR', stickerEn: 'PARA PASAR',
   },
   {
-    slug: 'selva-alta-chanchamayo', word: 'SELVA', bg: '#1B4D3E', bgImage: '/images/chamayo/altura-background.jpg', ink: '#FAF6F0', accent: '#F4A922',
-    chip: '#F4A922', cut: '/images/chamayo/cut-selva.png',
+    slug: 'selva-alta-chanchamayo', word: 'SELVA', bg: '#1B4D3E', bgImage: '/images/chamayo/altura-background.webp', ink: '#FAF6F0', accent: '#F4A922',
+    chip: '#F4A922', cut: '/images/chamayo/cut-selva.webp',
     headline: 'El café que acompaña', headlineEn: 'The coffee that fits',
     italic: 'cada momento.', italicEn: 'every moment.',
     blurb: 'Café Gourmet Blend de Chanchamayo. Una alternativa versátil para disfrutar en casa y todos los días.',
@@ -47,8 +47,8 @@ const STAGES: Stage[] = [
     sticker: 'MÁS VENDIDO', stickerEn: 'BEST SELLER',
   },
   {
-    slug: 'valle-sagrado-cusco', word: 'ALTURA', bg: '#F4A922', bgImage: '/images/chamayo/alturagourmet-fondo.jpg', ink: '#FAF6F0', accent: '#F4A922',
-    chip: '#18110E', cut: '/images/chamayo/cut-reserva.png',
+    slug: 'valle-sagrado-cusco', word: 'ALTURA', bg: '#F4A922', bgImage: '/images/chamayo/alturagourmet-fondo.webp', ink: '#FAF6F0', accent: '#F4A922',
+    chip: '#18110E', cut: '/images/chamayo/cut-reserva.webp',
     headline: 'Descubre el carácter de', headlineEn: 'Discover the character of',
     italic: 'un café especial.', italicEn: 'a special coffee.',
     blurb: 'Geisha Gran Reserva de Altura de Chanchamayo. Una variedad especial para quienes disfrutan explorar nuevos cafés.',
@@ -76,7 +76,7 @@ export function HeroStage() {
   }, []);
 
   useEffect(() => {
-    ['/images/chamayo/cut-selva.png', '/images/chamayo/cut-reserva.png'].forEach((src) => {
+    ['/images/chamayo/cut-selva.webp', '/images/chamayo/cut-reserva.webp'].forEach((src) => {
       const img = new Image();
       img.src = src;
     });

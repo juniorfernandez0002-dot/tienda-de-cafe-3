@@ -47,7 +47,7 @@ export function WelcomePromoModal() {
 
             <div className="relative min-h-[240px] md:min-h-[460px] bg-[#E6482E]">
               <img
-                src="/images/chamayo/chamayo-modal-oferta.jpg"
+                src="/images/chamayo/chamayo-modal-oferta.webp"
                 alt="Pack de bienvenida CHAMAYO"
                 loading="lazy"
                 decoding="async"

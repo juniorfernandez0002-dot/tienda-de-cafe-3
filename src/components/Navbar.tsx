@@ -19,9 +19,9 @@ const links: { to: string; label: string; menu?: MenuId }[] = [
 ];
 
 const CUTS: Record<string, string> = {
-  'fuego-espresso': '/images/chamayo/cut-fuego.png',
-  'selva-alta-chanchamayo': '/images/chamayo/cut-selva.png',
-  'valle-sagrado-cusco': '/images/chamayo/cut-reserva.png',
+  'fuego-espresso': '/images/chamayo/cut-fuego.webp',
+  'selva-alta-chanchamayo': '/images/chamayo/cut-selva.webp',
+  'valle-sagrado-cusco': '/images/chamayo/cut-reserva.webp',
 };
 
 const BANNER_DESKTOP = 36;
