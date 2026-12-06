@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ChevronDown, Gift, Menu, ShoppingBag, Truck, X } from 'lucide-react';
@@ -19,9 +19,9 @@ const links: { to: string; label: string; menu?: MenuId }[] = [
 ];
 
 const CUTS: Record<string, string> = {
-  'fuego-espresso': '/images/kallpa/cut-fuego-espresso.webp',
-  'selva-alta-chanchamayo': '/images/kallpa/cut-selva-alta.webp',
-  'valle-sagrado-cusco': '/images/kallpa/cut-valle-sagrado.webp',
+  'fuego-espresso': '/images/chamayo/cut-fuego.png',
+  'selva-alta-chanchamayo': '/images/chamayo/cut-selva.png',
+  'valle-sagrado-cusco': '/images/chamayo/cut-reserva.png',
 };
 
 const BANNER_DESKTOP = 36;
@@ -180,10 +180,10 @@ export function Navbar() {
               </span>
               <button
                 type="button"
-                onClick={() => applyCoupon('KALLPA20')}
+                onClick={() => applyCoupon('CHAMAYO20')}
                 className="px-2.5 py-1 rounded-full bg-[#E6482E] hover:bg-[#C93A22] font-mono-num font-bold cursor-pointer transition-colors whitespace-nowrap"
               >
-                {activeCoupon === 'KALLPA20' ? tr('KALLPA20 activo', 'KALLPA20 active') : 'KALLPA20 · -20%'}
+                {activeCoupon === 'CHAMAYO20' ? tr('CHAMAYO20 activo', 'CHAMAYO20 active') : 'CHAMAYO20 · -20%'}
               </button>
             </div>
 
@@ -194,19 +194,19 @@ export function Navbar() {
                   <motion.button
                     key="coupon"
                     type="button"
-                    onClick={() => applyCoupon('KALLPA20')}
+                    onClick={() => applyCoupon('CHAMAYO20')}
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
                     transition={{ duration: 0.25 }}
-                    aria-label="Aplicar cupón KALLPA20, 20% de descuento"
+                    aria-label="Aplicar cupón CHAMAYO20, 20% de descuento"
                     className="flex flex-col items-center leading-none px-2.5 py-1.5 rounded-lg bg-[#E6482E] active:bg-[#C93A22] cursor-pointer"
                   >
                     <span className="font-mono-num font-bold text-[11.5px]">
-                      {activeCoupon === 'KALLPA20' ? 'ACTIVO' : 'KALLPA20'}
+                      {activeCoupon === 'CHAMAYO20' ? 'ACTIVO' : 'CHAMAYO20'}
                     </span>
                     <span className="text-[9px] font-bold tracking-wide mt-0.5 opacity-90">
-                      {activeCoupon === 'KALLPA20' ? '-20% aplicado' : '-20% · toca aquí'}
+                      {activeCoupon === 'CHAMAYO20' ? '-20% aplicado' : '-20% · toca aquí'}
                     </span>
                   </motion.button>
                 ) : (
@@ -332,9 +332,9 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={openPromoModal}
-                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#F4A922] hover:bg-[#FFB93A] text-[#18110E] text-xs font-extrabold cursor-pointer transition-colors"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#D7C8B8] hover:border-[#18110E] bg-white text-[#18110E] text-xs font-extrabold cursor-pointer transition-colors"
               >
-                <Gift size={14} /> 20% OFF
+                <Gift size={14} className="text-[#E6482E]" /> 20% OFF
               </button>
 
               <motion.button
@@ -362,7 +362,7 @@ export function Navbar() {
           className="absolute left-1/2 -translate-x-1/2 top-0 z-20 w-[130px] sm:w-[260px] bg-white rounded-t-[22px] flex items-center justify-center"
           style={{ height: BANNER_H + NAV_H }}
         >
-          <Link to="/" aria-label="KALLPA inicio" className="block">
+          <Link to="/" aria-label="CHAMAYO inicio" className="block">
             <KallpaLogo compact />
           </Link>
           <span
@@ -404,7 +404,7 @@ export function Navbar() {
                       <div className="h-32 flex items-end justify-center">
                         <img src={CUTS[p.slug]} alt="" loading="lazy" decoding="async" className="h-full w-auto object-contain group-hover:-translate-y-1.5 group-hover:scale-105 transition-transform duration-300" />
                       </div>
-                      <p className="font-display font-bold text-sm mt-2 text-[#18110E]">{localizeProduct(p, lang).name.replace('Kallpa ', '')}</p>
+                      <p className="font-display font-bold text-sm mt-2 text-[#18110E]">{localizeProduct(p, lang).name.replace('CHAMAYO ', '')}</p>
                       <p className="font-mono-num text-xs text-[#E6482E] font-bold">{formatPrice(p.price)}</p>
                     </Link>
                   ))}
@@ -452,7 +452,7 @@ export function Navbar() {
                     </motion.svg>
                     <div className="relative flex items-center justify-between gap-2">
                       <span className="font-mono-num text-xs font-bold px-2.5 py-1.5 rounded-lg border-2 border-dashed border-white/80">
-                        KALLPA20
+                        CHAMAYO20
                       </span>
                       <span className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#18110E] text-[#FAF6F0] text-xs font-extrabold group-hover:gap-3 transition-all">
                         Ver ofertas <ArrowRight size={14} />

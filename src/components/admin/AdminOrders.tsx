@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+﻿import { useMemo, useState } from 'react';
 import { Eye, Search, X } from 'lucide-react';
 import { ErpOrder, OrderStatus } from '../../data/adminErpData';
 import { formatPEN } from '../../data/kallpaData';
@@ -170,7 +170,7 @@ export function AdminOrders({ orders, onChangeStatus }: Props) {
             </div>
             <a
               href={`https://wa.me/${selected.phone}?text=${encodeURIComponent(
-                `Hola ${selected.customer}, te escribimos de KALLPA CAFÉ sobre tu pedido ${selected.id} (Estado: ${selected.status}).`
+                `Hola ${selected.customer}, te escribimos de CHAMAYO CAFÉ sobre tu pedido ${selected.id} (Estado: ${selected.status}).`
               )}`}
               target="_blank"
               rel="noopener noreferrer"

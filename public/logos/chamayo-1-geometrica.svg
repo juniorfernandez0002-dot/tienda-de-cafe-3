@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" width="440" height="220" role="img" aria-label="CHAMAYO Logo - Geométrica Robusta">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Sora:wght@800&amp;family=Montserrat:wght@600;800&amp;display=swap');
+      .wordmark {
+        font-family: 'Sora', 'Montserrat', 'Arial Black', sans-serif;
+        font-weight: 800;
+        font-size: 46px;
+        letter-spacing: 3px;
+        fill: #0D1F2D;
+      }
+      .subtitle {
+        font-family: 'Montserrat', 'Sora', sans-serif;
+        font-weight: 700;
+        font-size: 11px;
+        letter-spacing: 4px;
+        fill: #C9963B;
+      }
+    </style>
+    <clipPath id="valley-clip-1">
+      <circle cx="220" cy="68" r="36" />
+    </clipPath>
+  </defs>
+
+  <!-- Concepto C: El valle de Chanchamayo -->
+  <circle cx="220" cy="68" r="46" fill="#0D1F2D" />
+  <circle cx="220" cy="68" r="36" fill="#F7F5F0" />
+  <g clip-path="url(#valley-clip-1)">
+    <!-- Montaña izquierda y central -->
+    <path d="M178 96 L203 55 L218 75 L234 46 L262 96 Z" fill="#0D1F2D" />
+    <!-- Valle y río serpenteante en espacio negativo -->
+    <path d="M226 67 C221 73, 213 76, 219 82 C226 88, 216 93, 205 98 L224 98 C231 92, 236 86, 229 80 C224 75, 228 71, 233 67 Z" fill="#F7F5F0" />
+    <!-- Borde inferior del valle -->
+    <path d="M180 94 L260 94 L260 110 L180 110 Z" fill="#0D1F2D" />
+    <path d="M206 94 C215 91, 222 93, 226 98 L201 98 Z" fill="#F7F5F0" />
+  </g>
+
+  <!-- Tipografía 1: Geométrica Robusta -->
+  <text x="220" y="158" text-anchor="middle" class="wordmark">CHAMAYO</text>
+  <text x="220" y="184" text-anchor="middle" class="subtitle">CAFÉ DE CHANCHAMAYO · PERÚ</text>
+</svg>

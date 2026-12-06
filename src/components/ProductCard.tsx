@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Flame, Star } from 'lucide-react';
+import { Star } from 'lucide-react';
 import {
   KallpaProduct,
   WeightOption,
@@ -55,14 +55,6 @@ export function ProductCard({ product }: { product: KallpaProduct }) {
             }`}
           >
             {lp.badge}
-          </span>
-        )}
-        <span className="absolute top-3 right-3 px-2 py-1 rounded-full bg-white/90 text-[10px] font-bold font-mono-num">
-          {lp.chipLabel ?? `${product.scaScore} SCA`}
-        </span>
-        {product.stockLeft <= 9 && (
-          <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#18110E]/85 text-[#F4A922] text-[10px] font-bold">
-            <Flame size={11} /> {tr(`Quedan ${product.stockLeft}`, `Only ${product.stockLeft} left`)}
           </span>
         )}
       </Link>

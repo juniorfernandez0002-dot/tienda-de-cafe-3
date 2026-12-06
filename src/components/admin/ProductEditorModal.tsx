@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { ImagePlus, Monitor, Star, Upload, X } from 'lucide-react';
 import { InventoryItem } from '../../data/adminErpData';
 import { formatPEN } from '../../data/kallpaData';
@@ -179,7 +179,7 @@ export function ProductEditorModal({
                   required
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  placeholder="Ej. Kallpa Selva Alta"
+                  placeholder="Ej. CHAMAYO Selva Alta"
                   className="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs"
                 />
               </div>
@@ -390,7 +390,7 @@ export function ProductEditorModal({
           <div className="lg:col-span-7 bg-[#FAF6F0] p-5 overflow-y-auto flex flex-col gap-4">
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E9E0D5]">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#18110E]">
-                <Monitor size={14} className="text-[#E6482E]" /> Vista Previa en Vivo (Tienda KALLPA)
+                <Monitor size={14} className="text-[#E6482E]" /> Vista Previa en Vivo (Tienda CHAMAYO)
               </span>
               <div className="inline-flex p-0.5 rounded-lg bg-white border border-[#E9E0D5]">
                 <button

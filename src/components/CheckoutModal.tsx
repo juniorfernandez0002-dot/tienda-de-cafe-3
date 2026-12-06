@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, Smartphone, X } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
@@ -29,7 +29,7 @@ export function CheckoutModal() {
     if (!valid) return;
     if (pay === 'WhatsApp') {
       const lines = items.map((i) => `• ${i.qty}x ${i.product.name} (${i.weight})`).join('%0A');
-      const text = `Hola KALLPA, soy ${name}. Quiero pedir:%0A${lines}%0ATotal: ${formatPEN(finalTotal)}${activeCoupon ? `%0ACupón: ${activeCoupon}` : ''}%0ADirección: ${address}`;
+      const text = `Hola CHAMAYO, soy ${name}. Quiero pedir:%0A${lines}%0ATotal: ${formatPEN(finalTotal)}${activeCoupon ? `%0ACupón: ${activeCoupon}` : ''}%0ADirección: ${address}`;
       window.open(`https://wa.me/51999888777?text=${text}`, '_blank');
     }
     clearCart();

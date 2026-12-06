@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion';
+﻿import { AnimatePresence, motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { X, Zap } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
@@ -11,7 +11,7 @@ export function WelcomePromoModal() {
   const navigate = useNavigate();
 
   const accept = () => {
-    applyCoupon('KALLPA20');
+    applyCoupon('CHAMAYO20');
     closePromoModal();
     navigate('/ofertas');
   };
@@ -47,8 +47,8 @@ export function WelcomePromoModal() {
 
             <div className="relative min-h-[240px] md:min-h-[460px] bg-[#E6482E]">
               <img
-                src="/images/kallpa/modal-welcome-pack.webp"
-                alt="Pack de bienvenida KALLPA"
+                src="/images/chamayo/chamayo-modal-oferta.jpg"
+                alt="Pack de bienvenida CHAMAYO"
                 loading="lazy"
                 decoding="async"
                 className="absolute inset-0 w-full h-full object-cover"
@@ -65,22 +65,22 @@ export function WelcomePromoModal() {
 
             <div className="p-7 sm:p-9 flex flex-col justify-center gap-4">
               <span className="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-[#1B4D3E] text-[#FAF6F0] text-[11px] font-bold tracking-wide">
-                <Zap size={12} /> {tr('BIENVENIDA EXCLUSIVA', 'WELCOME OFFER')}
+                <Zap size={12} /> {tr('BIENVENIDA CHAMAYO', 'WELCOME TO CHAMAYO')}
               </span>
               <h2 className="font-display text-3xl sm:text-4xl font-extrabold leading-[1.05]">
                 {tr('20% OFF', '20% OFF')}{' '}
                 <span className="italic text-[#E6482E]">{tr('+ Envío Gratis', '+ Free Shipping')}</span>{' '}
-                {tr('en tu primer café', 'on your first order')}
+                {tr('en tu primer café CHAMAYO', 'on your first CHAMAYO order')}
               </h2>
               <p className="text-sm text-[#5B4A40]">
                 {tr(
-                  'Café peruano de especialidad tostado esta semana en Lima. Activa tu cupón y recíbelo en 24h.',
-                  'Peruvian specialty coffee roasted this week in Lima. Activate your coupon for 24h delivery.'
+                  'Café de Chanchamayo para pasar tostado esta semana. Activa tu cupón CHAMAYO20 y recíbelo en 24h.',
+                  'Chanchamayo specialty coffee roasted this week. Activate your CHAMAYO20 coupon for 24h delivery.'
                 )}
               </p>
               <div className="flex items-center justify-between rounded-xl border-2 border-dashed border-[#E6482E] bg-white px-4 py-3">
                 <span className="font-mono-num font-bold text-lg tracking-widest text-[#E6482E]">
-                  KALLPA20
+                  CHAMAYO20
                 </span>
                 <CountdownTimer compact />
               </div>

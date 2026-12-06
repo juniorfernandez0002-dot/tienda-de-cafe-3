@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+﻿import { useMemo, useState } from 'react';
 import {
   CheckCheck,
   CheckCircle2,
@@ -25,7 +25,7 @@ const QUICK_REPLIES = [
   },
   {
     label: 'Datos Yape / Plin',
-    text: 'Puedes completar el pago por Yape o Plin al 999 888 777 (KALLPA CAFÉ S.A.C.) y enviarnos la captura por aquí.',
+    text: 'Puedes completar el pago por Yape o Plin al 999 888 777 (CHAMAYO CAFÉ S.A.C.) y enviarnos la captura por aquí.',
   },
   {
     label: 'Enviar tracking',

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" width="440" height="220" role="img" aria-label="CHAMAYO Logo - Humanista Redondeada">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@700;800&amp;display=swap');
+      .wordmark {
+        font-family: 'Nunito Sans', 'Avenir Next', 'Segoe UI', sans-serif;
+        font-weight: 800;
+        font-size: 48px;
+        letter-spacing: 2.5px;
+        fill: #163828;
+      }
+      .subtitle {
+        font-family: 'Nunito Sans', 'Avenir Next', sans-serif;
+        font-weight: 700;
+        font-size: 11px;
+        letter-spacing: 3.8px;
+        fill: #A84A28;
+      }
+    </style>
+    <clipPath id="valley-clip-2">
+      <circle cx="220" cy="68" r="36" />
+    </clipPath>
+  </defs>
+
+  <!-- Concepto C: El valle de Chanchamayo -->
+  <circle cx="220" cy="68" r="46" fill="#163828" />
+  <circle cx="220" cy="68" r="36" fill="#F7F5F0" />
+  <g clip-path="url(#valley-clip-2)">
+    <path d="M178 96 L203 55 L218 75 L234 46 L262 96 Z" fill="#163828" />
+    <path d="M226 67 C221 73, 213 76, 219 82 C226 88, 216 93, 205 98 L224 98 C231 92, 236 86, 229 80 C224 75, 228 71, 233 67 Z" fill="#F7F5F0" />
+    <path d="M180 94 L260 94 L260 110 L180 110 Z" fill="#163828" />
+    <path d="M206 94 C215 91, 222 93, 226 98 L201 98 Z" fill="#F7F5F0" />
+  </g>
+
+  <!-- Tipografía 2: Humanista Redondeada -->
+  <text x="220" y="158" text-anchor="middle" class="wordmark">CHAMAYO</text>
+  <text x="220" y="184" text-anchor="middle" class="subtitle">CAFÉ DE CHANCHAMAYO · PERÚ</text>
+</svg>

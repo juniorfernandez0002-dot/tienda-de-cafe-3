@@ -1,4 +1,4 @@
-export type OrderStatus =
+﻿export type OrderStatus =
   | 'Nuevo'
   | 'En Tueste'
   | 'Empacado'
@@ -12,7 +12,7 @@ export interface ErpOrder {
   phone: string;
   city: string;
   itemsSummary: string;
-  channel: 'Web D2C' | 'WhatsApp' | 'Club KALLPA';
+  channel: 'Web D2C' | 'WhatsApp' | 'Club CHAMAYO';
   payment: 'Yape' | 'Plin' | 'Tarjeta' | 'Transferencia';
   totalPEN: number;
   status: OrderStatus;
@@ -178,7 +178,7 @@ export const DEMO_ORDERS: ErpOrder[] = [
     customer: 'Rodrigo Paredes',
     phone: '51945112233',
     city: 'Cayma, Arequipa',
-    itemsSummary: '2x Kallpa Fuego Espresso (500g)',
+    itemsSummary: '2x CHAMAYO Fuego Espresso (500g)',
     channel: 'Web D2C',
     payment: 'Tarjeta',
     totalPEN: 144.3,
@@ -190,8 +190,8 @@ export const DEMO_ORDERS: ErpOrder[] = [
     customer: 'Valeria Quispe',
     phone: '51991234567',
     city: 'San Isidro, Lima',
-    itemsSummary: '2x Kallpa Drip Box + 1x Bitter 75% Piura',
-    channel: 'Club KALLPA',
+    itemsSummary: '2x CHAMAYO Drip Box + 1x Bitter 75% Piura',
+    channel: 'Club CHAMAYO',
     payment: 'Plin',
     totalPEN: 86.0,
     status: 'Empacado',
@@ -262,8 +262,8 @@ export const DEMO_ORDERS: ErpOrder[] = [
     customer: 'Fiorella Huamán',
     phone: '51911223344',
     city: 'San Borja, Lima',
-    itemsSummary: '1x Kallpa Selva Alta (1kg)',
-    channel: 'Club KALLPA',
+    itemsSummary: '1x CHAMAYO Selva Alta (1kg)',
+    channel: 'Club CHAMAYO',
     payment: 'Tarjeta',
     totalPEN: 144.9,
     status: 'Entregado',
@@ -274,7 +274,7 @@ export const DEMO_ORDERS: ErpOrder[] = [
     customer: 'Jorge Castillo',
     phone: '51999001122',
     city: 'Pueblo Libre, Lima',
-    itemsSummary: '1x Kallpa Fuego Espresso (250g)',
+    itemsSummary: '1x CHAMAYO Fuego Espresso (250g)',
     channel: 'Web D2C',
     payment: 'Yape',
     totalPEN: 39.0,
@@ -596,7 +596,7 @@ export const DEMO_INVENTORY: InventoryItem[] = [
   {
     id: 'kallpa-fuego',
     sku: 'KLP-CAF-001',
-    name: 'Kallpa Fuego Espresso',
+    name: 'CHAMAYO Fuego Espresso',
     category: 'Café',
     presentation: '250g · Grano / Molido',
     origin: 'Villa Rica, Pasco (1,650 m)',
@@ -617,7 +617,7 @@ export const DEMO_INVENTORY: InventoryItem[] = [
   {
     id: 'kallpa-selva',
     sku: 'KLP-CAF-002',
-    name: 'Kallpa Selva Alta',
+    name: 'CHAMAYO Selva Alta',
     category: 'Café',
     presentation: '250g · Grano / Molido',
     origin: 'Chanchamayo, Junín (1,780 m)',
@@ -638,7 +638,7 @@ export const DEMO_INVENTORY: InventoryItem[] = [
   {
     id: 'kallpa-cusco',
     sku: 'KLP-CAF-003',
-    name: 'Kallpa Valle Sagrado',
+    name: 'CHAMAYO Valle Sagrado',
     category: 'Café',
     presentation: '250g · Micro-Lote',
     origin: 'Quillabamba, Cusco (1,980 m)',
@@ -673,14 +673,14 @@ export const DEMO_INVENTORY: InventoryItem[] = [
     badge: 'AHORRA S/ 45',
     scaLabel: '88.0 SCA',
     tastingNotes: 'Chocolate 70% · Mandarina · Durazno & Miel',
-    description: 'Colección completa con los 3 orígenes insignia de KALLPA.',
+    description: 'Colección completa con los 3 orígenes insignia de CHAMAYO.',
     details: 'Incluye Fuego Espresso, Selva Alta y Valle Sagrado en caja kraft de regalo.',
     flavor: { acidity: 4, body: 4, sweetness: 5, aroma: 5 },
   },
   {
     id: 'kallpa-drip-box',
     sku: 'KLP-DRP-001',
-    name: 'Kallpa Drip Box',
+    name: 'CHAMAYO Drip Box',
     category: 'Drip',
     presentation: 'Caja × 10 Sobres (12g c/u)',
     origin: 'Chanchamayo & Cusco',
@@ -822,7 +822,7 @@ export const DEMO_REVENUE_MONTHS: RevenueMonth[] = [
 ];
 
 export const DEMO_COUPONS_STATS: CouponStat[] = [
-  { code: 'KALLPA20', discountLabel: '20% OFF + Envío Gratis', uses: 184, revenuePEN: 19840, active: true },
+  { code: 'CHAMAYO20', discountLabel: '20% OFF + Envío Gratis', uses: 184, revenuePEN: 19840, active: true },
   { code: 'PACK15', discountLabel: '15% OFF (+S/ 85)', uses: 96, revenuePEN: 11220, active: true },
   { code: 'BARISTA10', discountLabel: '10% OFF Todo Catálogo', uses: 67, revenuePEN: 5490, active: true },
   { code: 'B2BPRO15', discountLabel: '15% OFF Primer Saco 5kg', uses: 14, revenuePEN: 18900, active: false },
@@ -876,7 +876,7 @@ export const DEMO_CRM_CONVERSATIONS: CrmConversation[] = [
       'Suscriptora activa desde mayo; compra pasta de cacao 100% cada mes.',
     ],
     messages: [
-      { id: 'm1', sender: 'client', text: 'Hola equipo KALLPA, acabo de yaperar S/ 138.00 por el Mega Pack y la Pasta de Cacao 100%.', time: '09:41' },
+      { id: 'm1', sender: 'client', text: 'Hola equipo CHAMAYO, acabo de yaperar S/ 138.00 por el Mega Pack y la Pasta de Cacao 100%.', time: '09:41' },
       { id: 'm2', sender: 'agent', text: 'Buenos días Camila, pago recibido y validado. Tu pedido #KLP-9482 entró a programación de despacho.', time: '09:42' },
       { id: 'm3', sender: 'client', text: 'Perfecto. ¿Me confirman si llega mañana antes de las 2 pm en Miraflores?', time: '09:43' },
       { id: 'm4', sender: 'client', text: 'También si pueden enviarlo en grano entero por favor.', time: '09:44' },
@@ -937,7 +937,7 @@ export const DEMO_CRM_CONVERSATIONS: CrmConversation[] = [
     orderId: 'KLP-9481',
     orderStatus: 'En Proceso',
     orderTotalPEN: 144.3,
-    orderItems: '2x Kallpa Fuego Espresso (500g · Moka Italiana)',
+    orderItems: '2x CHAMAYO Fuego Espresso (500g · Moka Italiana)',
     paymentStatus: 'Pagado (Plin)',
     ltvPEN: 790,
     ordersCount: 6,
@@ -965,7 +965,7 @@ export const DEMO_CRM_CONVERSATIONS: CrmConversation[] = [
     lastTime: 'Ayer',
     notes: ['Requiere certificado fitosanitario SENASA y certificado de origen en PDF.'],
     messages: [
-      { id: 'm1', sender: 'client', text: 'Hello KALLPA team, shipment AWB-205-9941820 arrived at Narita. Beans cup score is 89.5 as promised.', time: 'Ayer 11:20' },
+      { id: 'm1', sender: 'client', text: 'Hello CHAMAYO team, shipment AWB-205-9941820 arrived at Narita. Beans cup score is 89.5 as promised.', time: 'Ayer 11:20' },
       { id: 'm2', sender: 'client', text: 'Please reserve 100kg of Valle Sagrado + 20kg Cacao Paste 100% for January dispatch.', time: 'Ayer 11:22' },
     ],
   },
@@ -978,7 +978,7 @@ export const DEMO_CRM_CONVERSATIONS: CrmConversation[] = [
     orderId: 'KLP-9480',
     orderStatus: 'Despachado',
     orderTotalPEN: 86.0,
-    orderItems: '2x Kallpa Drip Box + 1x Bitter 75% Piura',
+    orderItems: '2x CHAMAYO Drip Box + 1x Bitter 75% Piura',
     paymentStatus: 'Pagado (Plin)',
     ltvPEN: 1120,
     ordersCount: 9,
@@ -1003,9 +1003,9 @@ export const DEMO_CRM_CONVERSATIONS: CrmConversation[] = [
     ltvPEN: 385,
     ordersCount: 4,
     lastTime: '28 Nov',
-    notes: ['Reactivación con cupón KALLPA20.'],
+    notes: ['Reactivación con cupón CHAMAYO20.'],
     messages: [
-      { id: 'm1', sender: 'agent', text: 'Hola Andrés, tenemos activo el Pack Ritual de Café + Pasta de Cacao 100% con 20% usando KALLPA20.', time: '28 Nov 16:00' },
+      { id: 'm1', sender: 'agent', text: 'Hola Andrés, tenemos activo el Pack Ritual de Café + Pasta de Cacao 100% con 20% usando CHAMAYO20.', time: '28 Nov 16:00' },
       { id: 'm2', sender: 'client', text: 'Buenísimo, resérvame uno para pagarlo por Yape en la tarde.', time: '28 Nov 16:40' },
     ],
   },

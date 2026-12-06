@@ -14,7 +14,7 @@ export function CartDrawer() {
   const { lang, tr, formatPrice } = useLang();
   const [code, setCode] = useState('');
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
-  const upsell = KALLPA_PRODUCTS.find((p) => p.id === 'kallpa-drip-box')!;
+  const upsell = KALLPA_PRODUCTS.find((p) => p.id === 'chamayo-drip-box-20')!;
   const hasUpsell = items.some((i) => i.product.id === upsell.id);
   const upsellLoc = localizeProduct(upsell, lang);
 
@@ -122,7 +122,7 @@ export function CartDrawer() {
                         value={code}
                         onChange={(e) => setCode(e.target.value)}
                         onKeyDown={(e) => e.key === 'Enter' && submitCoupon()}
-                        placeholder={tr('Cupón (KALLPA20)', 'Coupon (KALLPA20)')}
+                        placeholder={tr('Cupón (CHAMAYO20)', 'Coupon (CHAMAYO20)')}
                         className="flex-1 px-3 py-2 rounded-lg border border-[#D7C8B8] text-sm font-mono-num uppercase outline-none focus:border-[#E6482E]"
                       />
                       <button type="button" onClick={submitCoupon} className="px-4 rounded-lg bg-[#18110E] text-white text-xs font-bold cursor-pointer">{tr('Aplicar', 'Apply')}</button>

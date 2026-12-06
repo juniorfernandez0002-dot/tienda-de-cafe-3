@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 import { Award, Compass, Eye, Flame, Leaf, ShieldCheck } from 'lucide-react';
 import { ScrollReveal } from '../components/MotionPrimitives';
 import { CertificationsMarquee } from '../components/CertificationsMarquee';
@@ -44,8 +44,8 @@ export default function NosotrosPage() {
             </h1>
             <p className="text-base sm:text-lg text-[#D7C8B8] max-w-2xl leading-relaxed">
               {tr(
-                'KALLPA nace en Lima con el propósito de acercar los mejores micro-lotes de café de altura y cacao 100% natural del Perú a hogares, cafeterías y mercados internacionales con total trazabilidad y frescura semanal.',
-                'KALLPA was born in Lima to bring Peru’s finest high-altitude coffee micro-lots and 100% natural cacao paste to homes, cafés, and global buyers with full traceability and weekly roasting.'
+                'CHAMAYO nace en Lima con el propósito de acercar los mejores micro-lotes de café de altura y cacao 100% natural del Perú a hogares, cafeterías y mercados internacionales con total trazabilidad y frescura semanal.',
+                'CHAMAYO was born in Lima to bring Peru’s finest high-altitude coffee micro-lots and 100% natural cacao paste to homes, cafés, and global buyers with full traceability and weekly roasting.'
               )}
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
@@ -66,7 +66,7 @@ export default function NosotrosPage() {
           <div className="lg:col-span-5 rounded-3xl overflow-hidden border border-white/10 aspect-[4/3]">
             <img
               src="/images/kallpa/hero-promo-fuego.webp"
-              alt="Tostaduría KALLPA CAFÉ"
+              alt="Tostaduría CHAMAYO CAFÉ"
               className="w-full h-full object-cover"
             />
           </div>

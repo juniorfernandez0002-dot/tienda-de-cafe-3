@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { CheckCircle2, Clock, Mail, MapPin, Send } from 'lucide-react';
 import { ScrollReveal } from '../components/MotionPrimitives';
 import { BrandIcon } from '../components/BrandIcons';
@@ -158,7 +158,7 @@ export default function ContactoPage() {
               <Mail size={17} className="text-[#F4A922] shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold">Correo Comercial</p>
-                <p className="text-[#D7C8B8]">hola@kallpacafe.pe · b2b@kallpacafe.pe</p>
+                <p className="text-[#D7C8B8]">hola@chamayo.pe · b2b@chamayo.pe</p>
               </div>
             </div>
             <div className="flex items-start gap-3 text-sm">

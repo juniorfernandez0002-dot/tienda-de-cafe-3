@@ -1,10 +1,10 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Lock, Mail } from 'lucide-react';
 
 export default function LoginPage() {
   const navigate = useNavigate();
-  const [email, setEmail] = useState('admin@kallpacafe.pe');
+  const [email, setEmail] = useState('admin@chamayo.pe');
   const [password, setPassword] = useState('kallpa2026');
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -21,7 +21,7 @@ export default function LoginPage() {
             <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600">
               Acceso Corporativo
             </span>
-            <h1 className="text-xl font-extrabold text-slate-900 mt-0.5">KALLPA ERP &amp; CRM</h1>
+            <h1 className="text-xl font-extrabold text-slate-900 mt-0.5">CHAMAYO ERP &amp; CRM</h1>
           </div>
           <span className="px-2 py-0.5 rounded bg-slate-100 text-[10px] font-mono-num font-bold text-slate-600">
             v2.4

@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+﻿import React, { createContext, useContext, useEffect, useState } from 'react';
 import {
   GrindOption,
   KALLPA_COUPONS,
@@ -197,7 +197,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     const code = rawCode.trim().toUpperCase();
     const def = KALLPA_COUPONS[code];
     if (!def) {
-      return { ok: false, message: 'Cupón no válido. Prueba con KALLPA20 o PACK15.' };
+      return { ok: false, message: 'Cupón no válido. Prueba con CHAMAYO20 o PACK15.' };
     }
     if (subtotal > 0 && subtotal < def.minSpend) {
       return {

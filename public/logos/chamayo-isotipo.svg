@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="CHAMAYO Isotipo Oficial">
+  <circle cx="60" cy="60" r="56" fill="#141416" />
+  <g transform="translate(10, 10)">
+    <path d="M16 56 L30 37 L43 54" fill="none" stroke="#F5F0E6" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M57 54 L70 37 L84 56" fill="none" stroke="#F5F0E6" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M35 56 L50 28 L65 56" fill="none" stroke="#F5F0E6" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M43 41 L50 28 L57 41 L53 38 L50 42 L47 38 Z" fill="#F5F0E6" />
+    <path d="M48 58 C38 62, 34 69, 46 73 C59 77, 56 86, 31 85 C46 92, 68 88, 66 76 C64 68, 46 67, 45 62 C44 60, 47 59, 51 58 Z" fill="#F5F0E6" />
+  </g>
+</svg>

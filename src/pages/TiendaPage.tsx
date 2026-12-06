@@ -9,10 +9,9 @@ import { ScrollReveal } from '../components/MotionPrimitives';
 const CATS = [
   { id: 'all', label: 'Todos' },
   { id: 'single-origin', label: 'Café de Origen' },
-  { id: 'espresso', label: 'Espresso' },
-  { id: 'cacao', label: 'Cacao y Chocolates' },
+  { id: 'espresso', label: 'Intenso & Moka' },
   { id: 'pack', label: 'Packs Ahorro' },
-  { id: 'drip', label: 'Drip & Oficina' },
+  { id: 'drip', label: 'Cafetera & Drip' },
 ];
 
 const PRICE_PRESETS = [

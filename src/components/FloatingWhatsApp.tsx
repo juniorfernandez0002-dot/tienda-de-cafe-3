@@ -1,8 +1,8 @@
-import { BrandIcon } from './BrandIcons';
+﻿import { BrandIcon } from './BrandIcons';
 
 export function FloatingWhatsApp() {
   const href = `https://wa.me/51999888777?text=${encodeURIComponent(
-    'Hola KALLPA, quiero hacer una consulta sobre sus cafés y chocolates.'
+    'Hola CHAMAYO, quiero hacer una consulta sobre sus cafés y chocolates.'
   )}`;
 
   return (

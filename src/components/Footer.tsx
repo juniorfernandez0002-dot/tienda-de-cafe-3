@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowUp, Clock, Leaf, Mail, MapPin, Send, ShieldCheck, Star, Truck,
@@ -8,10 +8,10 @@ import { KallpaLogo } from './KallpaLogo';
 import { useLang } from '../context/LangContext';
 
 const SOCIALS: { k: 'Instagram' | 'Facebook' | 'TikTok' | 'YouTube'; n: string; s: string }[] = [
-  { k: 'Instagram', n: 'Instagram', s: '@kallpa.cafe' },
-  { k: 'Facebook', n: 'Facebook', s: 'KallpaCafePE' },
-  { k: 'TikTok', n: 'TikTok', s: '@kallpacafe' },
-  { k: 'YouTube', n: 'YouTube', s: 'Kallpa Cafe' },
+  { k: 'Instagram', n: 'Instagram', s: '@chamayocafe.cafe' },
+  { k: 'Facebook', n: 'Facebook', s: 'ChamayoCafePE' },
+  { k: 'TikTok', n: 'TikTok', s: '@chamayocafe' },
+  { k: 'YouTube', n: 'YouTube', s: 'CHAMAYO Cafe' },
 ];
 
 function FakeLink({ children }: { children: React.ReactNode }) {
@@ -79,7 +79,7 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 pt-14">
         <div className="rounded-3xl bg-[#2A1B14] border border-white/10 p-6 sm:p-10 grid lg:grid-cols-2 gap-6 items-center">
           <div>
-            <span className="text-[11px] font-extrabold tracking-widest text-[#F4A922]">CLUB KALLPA</span>
+            <span className="text-[11px] font-extrabold tracking-widest text-[#F4A922]">CLUB CHAMAYO</span>
             <h3 className="font-display text-3xl sm:text-4xl font-extrabold text-[#FAF6F0] leading-tight mt-1">
               {tr('Recibe', 'Get')} <span className="italic text-[#F4A922]">10% OFF</span>{' '}
               {tr('y ofertas antes que nadie', '& early access deals')}
@@ -174,7 +174,7 @@ export function Footer() {
           <Link to="/tienda" className="hover:text-[#F4A922] transition-colors w-fit">{tr('Todos los cafés', 'All coffees')}</Link>
           <Link to="/ofertas" className="hover:text-[#F4A922] transition-colors w-fit">{tr('Ofertas y Packs', 'Deals & Packs')}</Link>
           <Link to="/producto/mega-pack-degustacion-3x" className="hover:text-[#F4A922] transition-colors w-fit">{tr('Mega Pack 3x', '3x Mega Pack')}</Link>
-          <Link to="/producto/kallpa-drip-box-10" className="hover:text-[#F4A922] transition-colors w-fit">Drip Box</Link>
+          <Link to="/producto/chamayo-drip-box-pro-20" className="hover:text-[#F4A922] transition-colors w-fit">Drip Box</Link>
           <FakeLink>{tr('Tarjetas de regalo', 'Gift cards')}</FakeLink>
           <FakeLink>{tr('Suscripción Club', 'Club subscription')}</FakeLink>
         </div>
@@ -190,7 +190,7 @@ export function Footer() {
         </div>
 
         <div className="lg:col-span-2 flex flex-col gap-2 text-sm">
-          <ColTitle>Kallpa</ColTitle>
+          <ColTitle>CHAMAYO</ColTitle>
           <Link to="/nosotros" className="hover:text-[#F4A922] transition-colors w-fit">{tr('Nosotros · Misión y Visión', 'About Us · Mission & Vision')}</Link>
           <Link to="/contacto" className="hover:text-[#F4A922] transition-colors w-fit">{tr('Contacto', 'Contact')}</Link>
           <FakeLink>{tr('Productores aliados', 'Partner farmers')}</FakeLink>
@@ -214,7 +214,7 @@ export function Footer() {
             </span>
             +51 999 888 777
           </a>
-          <span className="flex items-start gap-2"><Mail size={15} className="mt-0.5 shrink-0 text-[#F4A922]" /> hola@kallpacafe.pe</span>
+          <span className="flex items-start gap-2"><Mail size={15} className="mt-0.5 shrink-0 text-[#F4A922]" /> hola@chamayo.pe</span>
           <span className="flex items-start gap-2"><MapPin size={15} className="mt-0.5 shrink-0 text-[#F4A922]" /> Av. Larco 1150, Miraflores, Lima</span>
           <span className="flex items-start gap-2"><Clock size={15} className="mt-0.5 shrink-0 text-[#F4A922]" /> {tr('Lun–Sáb 8:00 – 19:00', 'Mon–Sat 8:00 – 19:00')}<br />{tr('Dom 9:00 – 14:00', 'Sun 9:00 – 14:00')}</span>
         </div>
@@ -247,7 +247,7 @@ export function Footer() {
       {/* ===== legal + crédito ===== */}
       <div className="border-t border-white/10 bg-black/20">
         <div className="max-w-7xl mx-auto px-4 py-5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#8C7B6E]">
-          <p>{tr('© 2026 KALLPA CAFÉ S.A.C. · RUC 20601234567 · Todos los derechos reservados.', '© 2026 KALLPA CAFÉ S.A.C. · Tax ID 20601234567 · All rights reserved.')}</p>
+          <p>{tr('© 2026 CHAMAYO CAFÉ S.A.C. · RUC 20601234567 · Todos los derechos reservados.', '© 2026 CHAMAYO CAFÉ S.A.C. · Tax ID 20601234567 · All rights reserved.')}</p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <FakeLink>{tr('Términos y condiciones', 'Terms & Conditions')}</FakeLink>
             <FakeLink>{tr('Política de privacidad', 'Privacy Policy')}</FakeLink>

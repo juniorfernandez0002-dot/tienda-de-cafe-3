@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { ArrowRight, FileText, Plus, Printer, X } from 'lucide-react';
 import { B2BDeal, B2BStage } from '../../data/adminErpData';
 import { formatPEN } from '../../data/kallpaData';
@@ -252,7 +252,7 @@ export function AdminB2B({ deals, onAdvanceStage, onAddDeal }: Props) {
               <p className="font-bold text-slate-900 uppercase text-[11px]">
                 Partes Contratantes
               </p>
-              <p><b>Proveedor:</b> KALLPA CAFÉ S.A.C. · RUC 20601234567</p>
+              <p><b>Proveedor:</b> CHAMAYO CAFÉ S.A.C. · RUC 20601234567</p>
               <p><b>Cliente:</b> {contractDeal.company} · RUC/ID {contractDeal.ruc}</p>
               <p><b>Representante Legal:</b> {contractDeal.legalRep}</p>
               <p><b>Vigencia:</b> Hasta {contractDeal.validUntil}</p>

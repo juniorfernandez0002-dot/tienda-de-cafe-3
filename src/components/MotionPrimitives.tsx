@@ -20,10 +20,10 @@ export function ScrollProgressBar() {
 export function PageTransition({ children }: { children: React.ReactNode }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 22, scale: 0.992 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: -14, scale: 0.995 }}
-      transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
@@ -42,20 +42,20 @@ export function ScrollReveal({
   className?: string;
 }) {
   const variants = {
-    up: { initial: { opacity: 0, y: 42 }, animate: { opacity: 1, y: 0 } },
-    left: { initial: { opacity: 0, x: -42 }, animate: { opacity: 1, x: 0 } },
-    right: { initial: { opacity: 0, x: 42 }, animate: { opacity: 1, x: 0 } },
-    scale: { initial: { opacity: 0, scale: 0.92 }, animate: { opacity: 1, scale: 1 } },
+    up: { initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 } },
+    left: { initial: { opacity: 0, x: -16 }, animate: { opacity: 1, x: 0 } },
+    right: { initial: { opacity: 0, x: 16 }, animate: { opacity: 1, x: 0 } },
+    scale: { initial: { opacity: 0, scale: 0.97 }, animate: { opacity: 1, scale: 1 } },
   }[direction];
 
   return (
     <motion.div
       initial={variants.initial}
       whileInView={variants.animate}
-      viewport={{ once: true, amount: 0.16 }}
+      viewport={{ once: true, amount: 0.08 }}
       transition={{
-        duration: 0.62,
-        delay,
+        duration: 0.32,
+        delay: Math.min(delay, 0.12),
         ease: [0.22, 1, 0.36, 1],
       }}
       className={className}
@@ -77,22 +77,42 @@ export function ParallaxSection({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    setIsMobile(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start end', 'end start'],
   });
-  const y = useTransform(scrollYProgress, [0, 1], ['-10%', '10%']);
+  const y = useTransform(scrollYProgress, [0, 1], ['-8%', '8%']);
 
   return (
     <section ref={ref} className={`relative overflow-hidden ${className}`}>
-      <motion.img
-        style={{ y }}
-        src={imageSrc}
-        alt={imageAlt}
-        loading="lazy"
-        decoding="async"
-        className="absolute inset-0 w-full h-[120%] -top-[10%] object-cover pointer-events-none select-none"
-      />
+      {isMobile ? (
+        <img
+          src={imageSrc}
+          alt={imageAlt}
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
+        />
+      ) : (
+        <motion.img
+          style={{ y }}
+          src={imageSrc}
+          alt={imageAlt}
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 w-full h-[118%] -top-[9%] object-cover pointer-events-none select-none"
+        />
+      )}
       <div className="relative z-10">{children}</div>
     </section>
   );

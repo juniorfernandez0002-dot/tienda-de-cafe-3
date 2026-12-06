@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import {
   Calculator,
   CheckCircle2,
@@ -37,7 +37,7 @@ const CHANNEL_BADGE: Record<IntlShipment['sunatChannel'], string> = {
 
 const DOC_LABELS: { key: keyof DocsChecklist; label: string; issuer: string }[] = [
   { key: 'dam', label: 'DAM Exportación Definitiva (40)', issuer: 'SUNAT Aduanas' },
-  { key: 'invoice', label: 'Factura Comercial Electrónica', issuer: 'SUNAT / KALLPA' },
+  { key: 'invoice', label: 'Factura Comercial Electrónica', issuer: 'SUNAT / CHAMAYO' },
   { key: 'packingList', label: 'Packing List (Peso Neto / Bruto)', issuer: 'Almacén Lima' },
   { key: 'senasa', label: 'Certificado Fitosanitario', issuer: 'VUCE / SENASA' },
   { key: 'originCert', label: 'Certificado de Origen', issuer: 'VUCE / MINCETUR' },

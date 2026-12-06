@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Minus, Plus, Star } from 'lucide-react';
 import {
@@ -59,8 +59,8 @@ export default function ProductDetailPage() {
     window.open(
       `https://wa.me/51999888777?text=${encodeURIComponent(
         tr(
-          `Hola KALLPA, quiero ${qty}x ${lp.name} (${weight})`,
-          `Hi KALLPA, I would like to order ${qty}x ${lp.name} (${weight})`
+          `Hola CHAMAYO, quiero ${qty}x ${lp.name} (${weight})`,
+          `Hi CHAMAYO, I would like to order ${qty}x ${lp.name} (${weight})`
         )
       )}`,
       '_blank'

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" width="440" height="220" role="img" aria-label="CHAMAYO Logo - Condensada de Impacto">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@700&amp;family=Archivo+Black&amp;display=swap');
+      .wordmark {
+        font-family: 'Oswald', 'Archivo Black', 'Impact', sans-serif;
+        font-weight: 700;
+        font-size: 56px;
+        letter-spacing: 2px;
+        fill: #141416;
+      }
+      .subtitle {
+        font-family: 'Oswald', 'Archivo Black', sans-serif;
+        font-weight: 700;
+        font-size: 11.5px;
+        letter-spacing: 4.5px;
+        fill: #C47A45;
+      }
+    </style>
+  </defs>
+
+  <!-- Concepto C: El valle de Chanchamayo (Emblema minimalista de 3 picos y río en S) -->
+  <circle cx="220" cy="68" r="46" fill="#141416" />
+  <g transform="translate(170, 18)">
+    <!-- Tres picos lineales -->
+    <path d="M16 56 L30 37 L43 54" fill="none" stroke="#F7F5F0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M57 54 L70 37 L84 56" fill="none" stroke="#F7F5F0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M35 56 L50 28 L65 56" fill="none" stroke="#F7F5F0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Cima nevada en pico central -->
+    <path d="M43 41 L50 28 L57 41 L53 38 L50 42 L47 38 Z" fill="#F7F5F0" />
+    <!-- Río serpenteante en S -->
+    <path d="M48 58 C38 62, 34 69, 46 73 C59 77, 56 86, 31 85 C46 92, 68 88, 66 76 C64 68, 46 67, 45 62 C44 60, 47 59, 51 58 Z" fill="#F7F5F0" />
+  </g>
+
+  <!-- Tipografía 3: Condensada de Impacto -->
+  <text x="220" y="162" text-anchor="middle" class="wordmark">CHAMAYO</text>
+  <text x="220" y="188" text-anchor="middle" class="subtitle">CAFÉ DE CHANCHAMAYO · PERÚ</text>
+</svg>

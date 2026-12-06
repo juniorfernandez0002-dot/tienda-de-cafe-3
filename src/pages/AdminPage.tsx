@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -257,7 +257,7 @@ export default function AdminPage() {
           ) : (
             <>
               <div className="flex items-center justify-between">
-                <span className="text-sm font-extrabold tracking-wider text-white">KALLPA ERP</span>
+                <span className="text-sm font-extrabold tracking-wider text-white">CHAMAYO ERP</span>
                 <span className="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] font-mono-num text-slate-300">
                   v2.4
                 </span>

@@ -1,6 +1,6 @@
-import { Suspense, lazy, useEffect, useRef } from 'react';
+﻿import { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence } from 'framer-motion';
 import { StoreProvider } from './context/StoreContext';
 import { LangProvider } from './context/LangContext';
 import { Navbar } from './components/Navbar';
@@ -25,35 +25,15 @@ const WelcomePromoModal = lazy(() =>
   import('./components/WelcomePromoModal').then((m) => ({ default: m.WelcomePromoModal }))
 );
 
-function CurtainWipe({ path }: { path: string }) {
-  return (
-    <motion.div
-      key={path}
-      initial={{ y: '100%' }}
-      animate={{ y: ['100%', '0%', '-100%'] }}
-      transition={{ duration: 0.45, times: [0, 0.45, 1], ease: [0.76, 0, 0.24, 1] }}
-      className="fixed inset-0 z-[70] pointer-events-none bg-[#E6482E] flex items-center justify-center"
-    >
-      <span className="font-display text-6xl font-extrabold text-[#FAF6F0] tracking-tight">KALLPA</span>
-    </motion.div>
-  );
-}
-
 function AppShell() {
   const location = useLocation();
-  const initialPathRef = useRef<string | null>(null);
-  const isFirstRender = initialPathRef.current === null || initialPathRef.current === location.pathname;
-  useEffect(() => {
-    initialPathRef.current = location.pathname;
-  }, [location.pathname]);
 
   const isStandalone =
     location.pathname.startsWith('/admin') || location.pathname.startsWith('/login');
 
   useEffect(() => {
-    const t = window.setTimeout(() => window.scrollTo({ top: 0 }), isStandalone ? 0 : 220);
-    return () => window.clearTimeout(t);
-  }, [location.pathname, isStandalone]);
+    window.scrollTo({ top: 0 });
+  }, [location.pathname]);
 
   if (isStandalone) {
     return (
@@ -71,9 +51,6 @@ function AppShell() {
       <ScrollProgressBar />
       <Navbar />
       <main className="min-h-screen">
-        {!isFirstRender && !(location.state as { noCurtain?: boolean } | null)?.noCurtain && (
-          <CurtainWipe path={location.pathname} />
-        )}
         <Suspense fallback={null}>
           <AnimatePresence mode="wait">
             <Routes location={location} key={location.pathname}>

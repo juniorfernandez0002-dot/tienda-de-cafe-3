@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Check, Flame, Leaf, PackageCheck, Plus, Star, Timer } from 'lucide-react';
@@ -13,9 +13,9 @@ import { CountdownTimer, KineticMarquee, ParallaxSection, ScrollReveal } from '.
 const TABS = [
   { id: 'all', label: 'Todo' },
   { id: 'best', label: 'Más Vendidos' },
-  { id: 'cacao', label: 'Cacao y Chocolates' },
+  { id: 'origin', label: 'Café de Origen' },
   { id: 'pack', label: 'Packs Ahorro' },
-  { id: 'drip', label: 'Drip & Oficina' },
+  { id: 'drip', label: 'Cafetera & Drip' },
 ];
 
 function PackBuilder() {
@@ -41,13 +41,13 @@ function PackBuilder() {
           <div className="flex flex-col gap-4">
             <span className="self-start px-3 py-1 rounded-full bg-[#F4A922] text-[#18110E] text-[11px] font-extrabold">{tr('ARMA TU PACK', 'BUILD YOUR PACK')}</span>
             <h2 className="font-display text-4xl sm:text-5xl font-extrabold leading-tight">
-              {tr('Elige 3 cafés y', 'Pick 3 coffees &')} <span className="italic text-[#F4A922]">{tr('ahorra 20%', 'save 20%')}</span>
+              {tr('Elige 3 cafés y', 'Pick 3 coffees &')} <span className="text-[#F4A922]">{tr('ahorra 20%', 'save 20%')}</span>
             </h2>
             <div className="flex flex-wrap gap-2 pt-2">
               {options.map((p) => (
                 <button key={p.id} type="button" onClick={() => pick(p)} disabled={full}
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#FAF6F0] text-[#18110E] text-sm font-bold hover:bg-[#F4A922] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors">
-                  <Plus size={14} /> {p.name.replace('Kallpa ', '')}
+                  <Plus size={14} /> {p.name.replace('CHAMAYO ', '')}
                 </button>
               ))}
             </div>
@@ -92,17 +92,17 @@ export default function HomePage() {
   const tabLabels: Record<string, string> = {
     all: tr('Todo', 'All'),
     best: tr('Más Vendidos', 'Best Sellers'),
-    cacao: tr('Cacao y Chocolates', 'Cacao & Chocolates'),
+    origin: tr('Café de Origen', 'Single Origin'),
     pack: tr('Packs Ahorro', 'Value Packs'),
-    drip: tr('Drip & Oficina', 'Drip & Office'),
+    drip: tr('Cafetera & Drip', 'Drip & Office'),
   };
   const list = KALLPA_PRODUCTS.filter((p) =>
     tab === 'all'
       ? true
       : tab === 'best'
-      ? p.reviewsCount > 300
-      : tab === 'cacao'
-      ? p.category === 'cacao'
+      ? p.reviewsCount > 200
+      : tab === 'origin'
+      ? p.category === 'single-origin'
       : tab === 'pack'
       ? p.isPack
       : p.isDrip
@@ -111,7 +111,7 @@ export default function HomePage() {
   return (
     <>
       <HeroStage />
-      <KineticMarquee items={['Tostado esta semana', 'Envío gratis desde S/ 99', 'Cupón KALLPA20 · -20%', 'Café peruano 86+ SCA', 'Llega en 24h a Lima']} />
+      <KineticMarquee items={['Tostado esta semana', 'Envío gratis desde S/ 99', 'Cupón CHAMAYO20 · -20%', 'Café peruano 86+ SCA', 'Llega en 24h a Lima']} />
 
       <section className="max-w-7xl mx-auto px-4 pt-20">
         <ScrollReveal>
@@ -131,16 +131,24 @@ export default function HomePage() {
             ))}
           </div>
         </ScrollReveal>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {list.map((p, i) => (
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {list.slice(0, 6).map((p, i) => (
             <ScrollReveal key={p.id} delay={i * 0.06}><ProductCard product={p} /></ScrollReveal>
           ))}
+        </div>
+        <div className="mt-10 text-center">
+          <Link
+            to="/tienda"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#18110E] hover:bg-black text-[#FAF6F0] font-extrabold text-sm transition-colors"
+          >
+            {tr('Ver catálogo completo', 'View full catalog')} <ArrowRight size={16} />
+          </Link>
         </div>
       </section>
 
       <PackBuilder />
 
-      <ParallaxSection imageSrc="/images/kallpa/banner-barista-flash.webp" imageAlt="Barista KALLPA" className="my-4">
+      <ParallaxSection imageSrc="/assets/banner-hero-web.jpg" imageAlt="Café de Chanchamayo CHAMAYO" className="my-4">
         <div className="bg-gradient-to-r from-[#18110E]/85 to-transparent">
           <div className="max-w-7xl mx-auto px-4 py-24 text-[#FAF6F0] flex flex-col gap-4 max-w-2xl">
             <span className="self-start px-3 py-1 rounded-full bg-[#E6482E] text-[11px] font-extrabold">SOLO HOY</span>
@@ -158,7 +166,7 @@ export default function HomePage() {
         </ScrollReveal>
         <div className="grid md:grid-cols-4 gap-5 mb-16">
           {[
-            { i: Leaf, t: 'Cosecha directa', d: 'Familias productoras de Junín, Pasco y Cusco.' },
+            { i: Leaf, t: 'Cosecha directa', d: 'Familias cafetaleras de Chanchamayo, Junín.' },
             { i: Flame, t: 'Tueste semanal', d: 'Lotes pequeños tostados en Lima cada lunes.' },
             { i: PackageCheck, t: 'Sellado fresco', d: 'Bolsa con válvula y nitrógeno.' },
             { i: Check, t: 'Llega en 24h', d: 'Envío express a todo Lima.' },
@@ -189,8 +197,8 @@ export default function HomePage() {
 
       <section className="bg-[#18110E] text-[#FAF6F0]">
         <div className="max-w-5xl mx-auto px-4 py-20 text-center flex flex-col items-center gap-5">
-          <span className="px-3 py-1 rounded-full bg-[#F4A922] text-[#18110E] text-[11px] font-extrabold">CLUB KALLPA</span>
-          <h2 className="font-display text-4xl sm:text-5xl font-extrabold">Suscríbete y ahorra <span className="italic text-[#F4A922]">15% fijo</span></h2>
+          <span className="px-3 py-1 rounded-full bg-[#F4A922] text-[#18110E] text-[11px] font-extrabold">CLUB CHAMAYO</span>
+          <h2 className="font-display text-4xl sm:text-5xl font-extrabold">Suscríbete y ahorra <span className="text-[#F4A922]">15% fijo</span></h2>
           <div className="inline-flex p-1 rounded-full bg-white/10">
             {(['quincenal', 'mensual'] as const).map((f) => (
               <button key={f} type="button" onClick={() => setFreq(f)}
